@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className+=" js";</script>
 <title>DEV_Trisr Bot Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,6 +26,9 @@
     --accent-soft:#ff9ecb;
     --aqua:#4fe3d1;
     --gold:#ffd27a;
+    --glow-1:#ff4d9d;
+    --glow-2:#6a4dff;
+    --glow-3:#4fe3d1;
     --sec-security:#ff6b8b;
     --sec-manage:#8f7bff;
     --sec-community:#4fe3d1;
@@ -48,10 +52,10 @@
   /* ambient nebula glows + starfield sit behind everything */
   .sky{position:fixed;inset:0;z-index:0;pointer-events:none}
   #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
-  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
-  .glow.a{width:48vw;height:48vw;left:-12vw;top:-10vw;background:radial-gradient(circle,#ff4d9d55,transparent 70%)}
-  .glow.b{width:40vw;height:40vw;right:-10vw;top:22vh;background:radial-gradient(circle,#6a4dff44,transparent 70%)}
-  .glow.c{width:36vw;height:36vw;left:30vw;bottom:-14vw;background:radial-gradient(circle,#4fe3d133,transparent 70%)}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;transition:background .6s ease}
+  .glow.a{width:48vw;height:48vw;left:-12vw;top:-10vw;background:radial-gradient(circle,color-mix(in srgb,var(--glow-1) 33%,transparent),transparent 70%)}
+  .glow.b{width:40vw;height:40vw;right:-10vw;top:22vh;background:radial-gradient(circle,color-mix(in srgb,var(--glow-2) 27%,transparent),transparent 70%)}
+  .glow.c{width:36vw;height:36vw;left:30vw;bottom:-14vw;background:radial-gradient(circle,color-mix(in srgb,var(--glow-3) 20%,transparent),transparent 70%)}
 
   .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 22px}
   a{color:inherit}
@@ -182,6 +186,64 @@
     .anim{animation:none}
     .btn.primary:hover,.card:hover,.svc-card:hover{transform:none}
     .recruit-pill .pdot{animation:none}
+    .snd.on .eq i{animation:none!important;height:9px}
+  }
+
+  /* ---------- sound toggle ---------- */
+  .snd{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:.02em;color:var(--muted);
+    background:color-mix(in srgb,var(--bg-raised) 86%,transparent);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+    border:1px solid var(--line-2);border-radius:999px;padding:9px 15px 9px 13px;cursor:pointer;
+    transition:color .2s,border-color .2s,box-shadow .2s,transform .2s;box-shadow:0 12px 30px -16px #000}
+  .snd:hover{color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 3px #ff4d9d22,0 12px 30px -16px #000;transform:translateY(-1px)}
+  .snd .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;width:17px}
+  .snd .eq i{width:3px;height:6px;background:currentColor;border-radius:2px}
+  .snd .eq i:nth-child(2){height:12px}.snd .eq i:nth-child(3){height:7px}.snd .eq i:nth-child(4){height:10px}
+  .snd.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line-2));box-shadow:0 0 0 3px #ff4d9d1f,0 12px 30px -16px #000}
+  .snd.on .eq i{animation:eqb .9s ease-in-out infinite}
+  .snd.on .eq i:nth-child(2){animation-delay:.16s}.snd.on .eq i:nth-child(3){animation-delay:.32s}.snd.on .eq i:nth-child(4){animation-delay:.48s}
+  @keyframes eqb{0%,100%{height:5px}50%{height:14px}}
+  @media (max-width:640px){ .snd .snd-txt{display:none} .snd{padding:11px;right:14px;bottom:14px} }
+
+  /* ---------- themes ---------- */
+  html[data-theme="cyber"]{--accent:#35c9ff;--accent-soft:#9fe9ff;--glow-1:#35c9ff;--glow-2:#4d7bff;--glow-3:#2fd6c3}
+  html[data-theme="mint"]{--accent:#4fe39b;--accent-soft:#aef7d2;--glow-1:#4fe39b;--glow-2:#36b98a;--glow-3:#8fd659}
+  html[data-theme="sunset"]{--accent:#ff9d54;--accent-soft:#ffd27a;--glow-1:#ff7a4d;--glow-2:#ff4d9d;--glow-3:#ffd27a}
+
+  /* ---------- theme picker ---------- */
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .themes{display:inline-flex;align-items:center;gap:7px}
+  .th{width:17px;height:17px;border-radius:50%;background:var(--d);border:2px solid transparent;cursor:pointer;padding:0;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .th:hover{transform:scale(1.18)}
+  .th.sel{border-color:var(--ink);box-shadow:0 0 10px var(--d)}
+  @media (max-width:520px){ .themes{gap:6px} .th{width:15px;height:15px} .nav-right{gap:10px} }
+
+  /* ---------- scroll reveal ---------- */
+  html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  html.js .reveal.in{opacity:1;transform:none}
+  html.js .reveal.stagger{opacity:1;transform:none}
+  html.js .reveal.stagger>*{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  html.js .reveal.stagger.in>*{opacity:1;transform:none}
+  html.js .reveal.stagger.in>*:nth-child(1){transition-delay:.03s}
+  html.js .reveal.stagger.in>*:nth-child(2){transition-delay:.09s}
+  html.js .reveal.stagger.in>*:nth-child(3){transition-delay:.15s}
+  html.js .reveal.stagger.in>*:nth-child(4){transition-delay:.21s}
+  html.js .reveal.stagger.in>*:nth-child(5){transition-delay:.27s}
+  html.js .reveal.stagger.in>*:nth-child(6){transition-delay:.33s}
+  html.js .reveal.stagger.in>*:nth-child(7){transition-delay:.39s}
+  html.js .reveal.stagger.in>*:nth-child(8){transition-delay:.45s}
+  html.js .reveal.stagger.in>*:nth-child(9){transition-delay:.51s}
+  html.js .reveal.stagger.in>*:nth-child(n+10){transition-delay:.57s}
+
+  /* ---------- click effects ---------- */
+  .btn{position:relative;overflow:hidden}
+  .ripple{position:absolute;border-radius:50%;background:#ffffff4d;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:rip .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  .spark{position:fixed;top:0;left:0;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:80;transform:translate(-50%,-50%);will-change:transform,opacity;animation:spk .64s ease-out forwards}
+  @keyframes spk{0%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(.2)}}
+  @media (prefers-reduced-motion:reduce){
+    html.js .reveal,html.js .reveal.stagger>*{opacity:1!important;transform:none!important;transition:none!important}
+    .spark,.ripple{display:none}
   }
 </style>
 </head>
@@ -194,7 +256,15 @@
   <div class="wrap">
     <nav class="nav">
       <div class="brand"><span class="dot"></span><span>DEV_Trisr<b>/</b>bot-studio</span></div>
-      <a class="nav-cta" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">tham gia server ↗</a>
+      <div class="nav-right">
+        <div class="themes" role="group" aria-label="Đổi màu giao diện">
+          <button class="th" type="button" data-theme="nebula" style="--d:#ff4d9d" title="Nebula" aria-label="Theme Nebula"></button>
+          <button class="th" type="button" data-theme="cyber" style="--d:#35c9ff" title="Cyber" aria-label="Theme Cyber"></button>
+          <button class="th" type="button" data-theme="mint" style="--d:#4fe39b" title="Mint" aria-label="Theme Mint"></button>
+          <button class="th" type="button" data-theme="sunset" style="--d:#ff9d54" title="Sunset" aria-label="Theme Sunset"></button>
+        </div>
+        <a class="nav-cta" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">tham gia server ↗</a>
+      </div>
     </nav>
 
     <header class="hero">
@@ -221,12 +291,12 @@
     </div>
 
     <section id="bots">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <span class="sec-tag">bộ bot // the stack</span>
         <h2>11 con bot, 1 server chạy mượt</h2>
         <p>Mỗi con làm một việc và làm tốt việc đó. Ghép lại thành một hệ thống quản lý cộng đồng hoàn chỉnh — cài 1 lần, chạy mãi.</p>
       </div>
-      <div class="grid">
+      <div class="grid reveal stagger">
         <article class="card" style="--cat:var(--sec-security)">
           <div class="card-top"><div class="mono-tile">AN</div><div><h3>Anti Nuke</h3><span class="chip">bảo mật</span></div></div>
           <p>Chặn phá server: giới hạn xoá kênh / ban hàng loạt, whitelist admin tin cậy, có nút khẩn cấp lockdown.</p>
@@ -278,12 +348,12 @@
     </section>
 
     <section id="dich-vu">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <span class="sec-tag">dịch vụ // services</span>
         <h2>Mình nhận làm gì</h2>
         <p>Ngoài làm bot, mình còn nhận cày thuê game HoYoverse và làm pack Minecraft theo yêu cầu. Giá tuỳ nhu cầu — cứ inbox mình báo giá trước khi làm nhé.</p>
       </div>
-      <div class="svc">
+      <div class="svc reveal stagger">
         <article class="svc-card" style="--cat:var(--accent)">
           <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
           <h3>Tạo bot Discord</h3>
@@ -306,11 +376,11 @@
     </section>
 
     <section id="cach-lam">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <span class="sec-tag">cách mình làm // approach</span>
         <h2>Làm cho người không rành kỹ thuật vẫn xài được</h2>
       </div>
-      <div class="feat">
+      <div class="feat reveal stagger">
         <div class="f"><div class="k">01 · dễ dùng</div><h4>Bấm nút, không cần nhớ lệnh</h4><p>Mọi thứ có bảng nút bấm &amp; <code>/help</code> tiếng Việt. Thành viên tự liên kết, tự dùng.</p></div>
         <div class="f"><div class="k">02 · ổn định</div><h4>Tự host, chạy 24/7</h4><p>Chạy trên VPS riêng, tự bật lại khi sập hay reboot — không rớt giữa chừng.</p></div>
         <div class="f"><div class="k">03 · an toàn</div><h4>Bảo mật là mặc định</h4><p>Không lưu mật khẩu người dùng, token để riêng, có sẵn lớp chống nuke &amp; chống scam.</p></div>
@@ -319,7 +389,7 @@
     </section>
 
     <section id="tuyen-dung">
-      <div class="recruit">
+      <div class="recruit reveal">
         <div class="recruit-main">
           <span class="recruit-pill"><span class="pdot"></span>đang tuyển · thông báo khi có slot</span>
           <h3>Tuyển nhân viên Discord</h3>
@@ -330,7 +400,7 @@
     </section>
 
     <section id="thue">
-      <div class="contact">
+      <div class="contact reveal">
         <h2>Cần bot, cày thuê, hay muốn vào team?</h2>
         <p>Nhắn mình trên Discord — tạo bot theo yêu cầu, cày thuê Genshin / HSR, làm pack Minecraft, hay hỏi về tuyển dụng. Cứ vào server rồi inbox <b style="color:var(--ink)">DEV_Trisr</b> nhé.</p>
         <div class="invite">
@@ -342,11 +412,16 @@
       </div>
     </section>
 
-    <footer>
+    <footer class="reveal">
       <div class="fb">DEV_Trisr<b>/</b>bot-studio · xây bằng tình yêu game <span class="star">★</span></div>
       <div class="fb">© 2026 · dev in tri</div>
     </footer>
   </div>
+
+  <button id="snd" class="snd" type="button" aria-pressed="false" title="Bật nhạc nền">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="snd-txt">nhạc nền</span>
+  </button>
 
 <script>
 (function(){
@@ -406,6 +481,164 @@
         navigator.clipboard.writeText(url).then(ok).catch(function(){ ok(); });
       } else { ok(); }
     });
+  }
+})();
+
+/* ---------- theme switcher ---------- */
+(function(){
+  var THEMES=["nebula","cyber","mint","sunset"];
+  var dots=document.querySelectorAll(".th");
+  if(!dots.length) return;
+  function apply(t,save){
+    if(THEMES.indexOf(t)<0) t="nebula";
+    if(t==="nebula") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme",t);
+    dots.forEach(function(d){ d.classList.toggle("sel", d.getAttribute("data-theme")===t); });
+    if(save){ try{ localStorage.setItem("theme",t); }catch(e){} }
+  }
+  dots.forEach(function(d){ d.addEventListener("click",function(){ apply(d.getAttribute("data-theme"),true); }); });
+  var saved="nebula"; try{ saved=localStorage.getItem("theme")||"nebula"; }catch(e){}
+  apply(saved,false);
+})();
+
+/* ---------- scroll reveal ---------- */
+(function(){
+  var els=document.querySelectorAll(".reveal");
+  if(!els.length) return;
+  if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in");}); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  },{threshold:0.12, rootMargin:"0px 0px -7% 0px"});
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+/* ---------- click effects: ripple + spark burst ---------- */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce) return;
+  var COLORS=["var(--accent)","var(--aqua)","var(--gold)","#ffffff","var(--accent-soft)"];
+  document.querySelectorAll(".btn").forEach(function(btn){
+    btn.addEventListener("click",function(e){
+      var r=btn.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.1;
+      var s=document.createElement("span"); s.className="ripple";
+      s.style.width=s.style.height=d+"px";
+      s.style.left=(e.clientX-r.left)+"px"; s.style.top=(e.clientY-r.top)+"px";
+      btn.appendChild(s); setTimeout(function(){ s.remove(); },600);
+    });
+  });
+  document.addEventListener("click",function(e){
+    var n=7+Math.floor(Math.random()*3);
+    for(var i=0;i<n;i++){
+      var ang=Math.random()*6.283, dist=26+Math.random()*46, col=COLORS[i%COLORS.length];
+      var sp=document.createElement("span"); sp.className="spark";
+      sp.style.left=e.clientX+"px"; sp.style.top=e.clientY+"px";
+      sp.style.background=col; sp.style.boxShadow="0 0 8px "+col;
+      var sz=5+Math.random()*6; sp.style.width=sp.style.height=sz+"px";
+      sp.style.setProperty("--tx",(Math.cos(ang)*dist).toFixed(1)+"px");
+      sp.style.setProperty("--ty",(Math.sin(ang)*dist).toFixed(1)+"px");
+      document.body.appendChild(sp);
+      (function(el){ setTimeout(function(){ el.remove(); },680); })(sp);
+    }
+  },{passive:true});
+})();
+
+/* ---------- ambient audio (Web Audio API, no files) ---------- */
+(function(){
+  var sndBtn=document.getElementById("snd");
+  if(!sndBtn) return;
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC){ sndBtn.style.display="none"; return; }
+  var actx,master,rev,filter,padGain,padOsc=[],lfo,lfoGain,
+      running=false,started=false,twTimer=null,chordTimer=null,chordIx=0,suspendT=null;
+  var PENTA=[440,523.25,587.33,659.25,783.99,880,1046.5];
+  var CHORDS=[[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66],[130.81,196,261.63]];
+
+  function reverbIR(){
+    var len=Math.floor(actx.sampleRate*2.6), buf=actx.createBuffer(2,len,actx.sampleRate);
+    for(var c=0;c<2;c++){ var d=buf.getChannelData(c);
+      for(var i=0;i<len;i++){ d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8); } }
+    var cv=actx.createConvolver(); cv.buffer=buf; return cv;
+  }
+  function build(){
+    actx=new AC();
+    master=actx.createGain(); master.gain.value=0;
+    var comp=actx.createDynamicsCompressor();
+    master.connect(comp); comp.connect(actx.destination);
+    rev=reverbIR(); var rg=actx.createGain(); rg.gain.value=0.75; rev.connect(rg); rg.connect(master);
+    filter=actx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=680; filter.Q.value=1;
+    padGain=actx.createGain(); padGain.gain.value=0.14;
+    filter.connect(padGain); padGain.connect(master); padGain.connect(rev);
+    var ch=CHORDS[0];
+    for(var i=0;i<3;i++){
+      var o=actx.createOscillator(); o.type=i===0?"triangle":"sine";
+      o.frequency.value=ch[i]; o.detune.value=(i-1)*6; o.connect(filter); o.start(); padOsc.push(o);
+    }
+    lfo=actx.createOscillator(); lfo.frequency.value=0.06;
+    lfoGain=actx.createGain(); lfoGain.gain.value=360;
+    lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
+    started=true;
+  }
+  function nextChord(){
+    chordIx=(chordIx+1)%CHORDS.length; var ch=CHORDS[chordIx],t=actx.currentTime;
+    for(var i=0;i<3;i++){ padOsc[i].frequency.setTargetAtTime(ch[i],t,2.4); }
+    chordTimer=setTimeout(nextChord,11000);
+  }
+  function twinkle(){
+    if(running){
+      var now=actx.currentTime, f=PENTA[(Math.random()*PENTA.length)|0];
+      var o=actx.createOscillator(); o.type=Math.random()<0.5?"sine":"triangle"; o.frequency.value=f;
+      var g=actx.createGain(); o.connect(g); g.connect(rev); g.connect(master);
+      var pk=0.035+Math.random()*0.05;
+      g.gain.setValueAtTime(0,now);
+      g.gain.linearRampToValueAtTime(pk,now+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0008,now+2.2+Math.random()*1.2);
+      o.start(now); o.stop(now+3.8);
+    }
+    twTimer=setTimeout(twinkle,1900+Math.random()*2800);
+  }
+  function blip(freq){
+    if(!running||!actx) return;
+    var now=actx.currentTime;
+    var o=actx.createOscillator(); o.type="triangle"; o.frequency.value=freq;
+    var g=actx.createGain(); o.connect(g); g.connect(master);
+    g.gain.setValueAtTime(0,now);
+    g.gain.linearRampToValueAtTime(0.07,now+0.006);
+    g.gain.exponentialRampToValueAtTime(0.0005,now+0.13);
+    o.start(now); o.stop(now+0.17);
+  }
+  function on(){
+    if(!started) build();
+    if(suspendT){ clearTimeout(suspendT); suspendT=null; }
+    if(actx.state==="suspended") actx.resume();
+    running=true;
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.setTargetAtTime(0.2,actx.currentTime,0.9);
+    if(!chordTimer) chordTimer=setTimeout(nextChord,11000);
+    if(!twTimer) twinkle();
+    sndBtn.classList.add("on"); sndBtn.setAttribute("aria-pressed","true"); sndBtn.title="Tắt nhạc nền";
+    try{localStorage.setItem("snd","on");}catch(e){}
+  }
+  function off(){
+    running=false;
+    if(twTimer){clearTimeout(twTimer);twTimer=null;}
+    if(chordTimer){clearTimeout(chordTimer);chordTimer=null;}
+    if(actx){ master.gain.cancelScheduledValues(actx.currentTime); master.gain.setTargetAtTime(0,actx.currentTime,0.4);
+      suspendT=setTimeout(function(){ if(!running&&actx&&actx.suspend) actx.suspend(); },1400); }
+    sndBtn.classList.remove("on"); sndBtn.setAttribute("aria-pressed","false"); sndBtn.title="Bật nhạc nền";
+    try{localStorage.setItem("snd","off");}catch(e){}
+  }
+  sndBtn.addEventListener("click",function(){ running?off():on(); });
+  document.querySelectorAll(".btn, .nav-cta, #copy").forEach(function(el){
+    el.addEventListener("click",function(){ blip(540); });
+  });
+  var want=null; try{ want=localStorage.getItem("snd"); }catch(e){}
+  if(want==="on"){
+    var kick=function(e){
+      if(e&&e.target&&e.target.closest&&e.target.closest("#snd")) return;
+      if(!running) on();
+      window.removeEventListener("pointerdown",kick); window.removeEventListener("keydown",kick);
+    };
+    window.addEventListener("pointerdown",kick); window.addEventListener("keydown",kick);
   }
 })();
 </script>
