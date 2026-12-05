@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEV_Trisr Bot Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* DEV_Trisr Bot Studio — dark cosmic portfolio. Display: Chakra Petch (techy),
+     body: Sora, labels: JetBrains Mono. One accent (rose-magenta), aqua used sparingly.
+     Layout: single column, starfield canvas behind, bot grid as the core section. */
+  :root{
+    color-scheme: dark;
+    --bg:#0a0912;
+    --bg-raised:#14111f;
+    --bg-raised-2:#1b1730;
+    --ink:#efecf7;
+    --muted:#9c94b8;
+    --faint:#6f678c;
+    --line:#271f40;
+    --line-2:#342a53;
+    --accent:#ff4d9d;
+    --accent-soft:#ff9ecb;
+    --aqua:#4fe3d1;
+    --gold:#ffd27a;
+    --sec-security:#ff6b8b;
+    --sec-manage:#8f7bff;
+    --sec-community:#4fe3d1;
+    --sec-utility:#ffd27a;
+    --maxw:1080px;
+    --r:16px;
+    --font-display:"Chakra Petch",system-ui,sans-serif;
+    --font-body:"Sora",system-ui,-apple-system,sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* ambient nebula glows + starfield sit behind everything */
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .glow.a{width:48vw;height:48vw;left:-12vw;top:-10vw;background:radial-gradient(circle,#ff4d9d55,transparent 70%)}
+  .glow.b{width:40vw;height:40vw;right:-10vw;top:22vh;background:radial-gradient(circle,#6a4dff44,transparent 70%)}
+  .glow.c{width:36vw;height:36vw;left:30vw;bottom:-14vw;background:radial-gradient(circle,#4fe3d133,transparent 70%)}
+
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  /* ---------- nav ---------- */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
+  .brand{font-family:var(--font-mono);font-size:14px;letter-spacing:.02em;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua);flex:none}
+  .brand b{color:var(--accent);font-weight:500}
+  .nav-cta{font-family:var(--font-mono);font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line-2);padding:9px 15px;border-radius:999px;transition:.2s;white-space:nowrap}
+  .nav-cta:hover{color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 3px #ff4d9d22}
+
+  /* ---------- hero ---------- */
+  .hero{padding:58px 0 40px}
+  .eyebrow{font-family:var(--font-mono);font-size:13.5px;color:var(--aqua);margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .eyebrow .caret{color:var(--accent)}
+  .eyebrow .path{color:var(--faint)}
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(46px,9vw,92px);
+    line-height:.98;
+    letter-spacing:-.01em;
+    margin:0 0 18px;
+    text-wrap:balance;
+  }
+  h1 .grad{
+    background:linear-gradient(104deg,#ffffff 8%,var(--accent-soft) 52%,var(--accent) 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 42px #ff4d9d33;
+  }
+  .role{font-family:var(--font-mono);font-size:clamp(14px,2.4vw,18px);color:var(--muted);margin:0 0 26px}
+  .role b{color:var(--ink);font-weight:500}
+  .lead{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:60ch;margin:0 0 34px}
+  .lead strong{color:var(--ink);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{font-family:var(--font-display);font-weight:600;font-size:15px;letter-spacing:.01em;text-decoration:none;padding:15px 26px;border-radius:12px;display:inline-flex;align-items:center;gap:10px;transition:.2s;border:1px solid transparent}
+  .btn.primary{background:var(--accent);color:#1a0712;box-shadow:0 10px 30px -10px #ff4d9daa}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px -12px #ff4d9dcc}
+  .btn.ghost{background:#ffffff08;color:var(--ink);border-color:var(--line-2)}
+  .btn.ghost:hover{border-color:var(--accent);background:#ff4d9d14}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:52px 0 10px}
+  .stat{border:1px solid var(--line);background:linear-gradient(180deg,#ffffff07,#ffffff02);border-radius:14px;padding:18px 16px}
+  .stat .n{font-family:var(--font-display);font-weight:700;font-size:clamp(22px,4vw,30px);color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+  .stat .n i{color:var(--accent);font-style:normal}
+  .stat .l{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:9px}
+
+  /* ---------- section head ---------- */
+  section{padding:46px 0}
+  .sec-head{margin:0 0 30px}
+  .sec-tag{font-family:var(--font-mono);font-size:13px;color:var(--accent);display:inline-flex;align-items:center;gap:8px;margin:0 0 12px}
+  .sec-tag::before{content:"";width:22px;height:1px;background:var(--accent)}
+  .sec-head h2{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,4.6vw,38px);margin:0;letter-spacing:-.01em;text-wrap:balance}
+  .sec-head p{color:var(--muted);max-width:62ch;margin:12px 0 0;font-size:15.5px}
+
+  /* ---------- bots grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff08,#ffffff02);border-radius:var(--r);padding:20px 19px;transition:.22s;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cat,var(--accent));opacity:.65;transition:.22s}
+  .card:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 18px 40px -22px #000}
+  .card:hover::before{opacity:1;box-shadow:0 0 16px var(--cat,var(--accent))}
+  .card-top{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+  .mono-tile{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--cat,var(--accent));background:color-mix(in srgb,var(--cat,var(--accent)) 14%,transparent);border:1px solid color-mix(in srgb,var(--cat,var(--accent)) 35%,transparent)}
+  .card h3{font-family:var(--font-display);font-weight:600;font-size:17px;margin:0;line-height:1.15}
+  .chip{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--cat,var(--accent));margin-top:4px;display:inline-block}
+  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+
+  /* ---------- approach ---------- */
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .feat .f{border-top:1px solid var(--line-2);padding-top:18px}
+  .feat .f .k{font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-bottom:10px}
+  .feat .f h4{font-family:var(--font-display);font-weight:600;font-size:17px;margin:0 0 7px}
+  .feat .f p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* ---------- contact ---------- */
+  .contact{border:1px solid var(--line-2);border-radius:22px;padding:clamp(26px,5vw,46px);background:radial-gradient(120% 140% at 0% 0%,#ff4d9d1a,transparent 55%),radial-gradient(120% 140% at 100% 100%,#4fe3d114,transparent 55%),var(--bg-raised);text-align:center}
+  .contact h2{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5vw,40px);margin:0 0 14px;letter-spacing:-.01em;text-wrap:balance}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 28px;font-size:16px}
+  .invite{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line-2);background:#0a0912aa;border-radius:12px;overflow:hidden;max-width:100%;flex-wrap:wrap;justify-content:center}
+  .invite .link{font-family:var(--font-mono);font-size:14.5px;color:var(--ink);padding:14px 18px;white-space:nowrap}
+  .invite .link b{color:var(--accent);font-weight:500}
+  .invite button{font-family:var(--font-mono);font-size:13px;cursor:pointer;border:none;border-left:1px solid var(--line-2);background:#ff4d9d16;color:var(--accent-soft);padding:14px 18px;transition:.18s}
+  .invite button:hover{background:#ff4d9d2c;color:#fff}
+  .handle{font-family:var(--font-mono);font-size:13.5px;color:var(--muted);margin-top:22px}
+  .handle b{color:var(--ink);font-weight:500}
+  .contact .btn{margin-top:28px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0 50px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+  footer .fb{font-family:var(--font-mono);font-size:12.5px;color:var(--faint)}
+  footer .fb b{color:var(--accent)}
+  footer .star{color:var(--gold)}
+
+  /* ---------- services ---------- */
+  .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .svc-card{border:1px solid var(--line);background:linear-gradient(180deg,#ffffff09,#ffffff02);border-radius:18px;padding:26px 24px;transition:.22s}
+  .svc-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cat) 45%,var(--line));box-shadow:0 20px 44px -24px #000}
+  .svc-ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:var(--cat);background:color-mix(in srgb,var(--cat) 14%,transparent);border:1px solid color-mix(in srgb,var(--cat) 35%,transparent);margin-bottom:16px}
+  .svc-ico svg{width:26px;height:26px}
+  .svc-card h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:0 0 10px}
+  .svc-card p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .svc-tags{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+
+  /* ---------- recruit ---------- */
+  .recruit{display:flex;flex-wrap:wrap;align-items:center;gap:22px;justify-content:space-between;border:1px solid var(--line-2);border-left:3px solid var(--gold);border-radius:18px;padding:26px 28px;background:linear-gradient(100deg,#ffd27a12,transparent 62%),var(--bg-raised)}
+  .recruit-main{flex:1 1 320px;min-width:0}
+  .recruit-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--gold);border:1px solid #ffd27a44;background:#ffd27a12;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  .recruit-pill .pdot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .recruit h3{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,3.4vw,26px);margin:0 0 10px}
+  .recruit p{margin:0;color:var(--muted);font-size:15px;max-width:62ch}
+
+  /* ---------- load motion ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .anim{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}
+  .d4{animation-delay:.32s}.d5{animation-delay:.41s}
+
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .hero{padding:40px 0 20px}
+    .cta-row .btn{flex:1 1 auto;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .anim{animation:none}
+    .btn.primary:hover,.card:hover,.svc-card:hover{transform:none}
+    .recruit-pill .pdot{animation:none}
+  }
+</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+  </div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand"><span class="dot"></span><span>DEV_Trisr<b>/</b>bot-studio</span></div>
+      <a class="nav-cta" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">tham gia server ↗</a>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow anim d1"><span class="caret">&gt;</span> whoami <span class="path">~/dev-in-tri</span></p>
+      <h1 class="anim d2">Mình build <span class="grad">bot Discord</span><br>cho cộng đồng game.</h1>
+      <p class="role anim d2"><b>DEV_Trisr</b> · Discord Bot Developer · tự host 24/7</p>
+      <p class="lead anim d3">Một bộ <strong>11 con bot</strong> chạy trọn một server shop &amp; cộng đồng game — từ
+        chống phá server, chống scam, bán acc, giveaway, tới tự điểm danh HoYoLAB. Toàn bộ <strong>tiếng Việt</strong>,
+        bấm nút là dùng, không cần biết code.</p>
+      <div class="cta-row anim d4">
+        <a class="btn primary" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A17 17 0 0 0 15 4l-.2.4a12 12 0 0 1 3.7 1.2 12.6 12.6 0 0 0-11-.0A12 12 0 0 1 11.2 4.4L11 4A17 17 0 0 0 6.7 5.3 18 18 0 0 0 3.5 17.6 17 17 0 0 0 8.7 20l.6-.9a11 11 0 0 1-1.8-.9l.4-.3a9 9 0 0 0 8.2 0l.4.3a11 11 0 0 1-1.8.9l.6.9a17 17 0 0 0 5.2-2.4 18 18 0 0 0-3.2-12.3ZM9.5 15.2c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7Zm5 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7Z"/></svg>
+          Tham gia server
+        </a>
+        <a class="btn ghost" href="#thue">Thuê mình tạo bot</a>
+      </div>
+    </header>
+
+    <div class="stats anim d5">
+      <div class="stat"><div class="n"><i>11</i></div><div class="l">bot trong bộ</div></div>
+      <div class="stat"><div class="n">24/7</div><div class="l">online · auto</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">tiếng Việt</div></div>
+      <div class="stat"><div class="n">VPS</div><div class="l">tự host riêng</div></div>
+    </div>
+
+    <section id="bots">
+      <div class="sec-head">
+        <span class="sec-tag">bộ bot // the stack</span>
+        <h2>11 con bot, 1 server chạy mượt</h2>
+        <p>Mỗi con làm một việc và làm tốt việc đó. Ghép lại thành một hệ thống quản lý cộng đồng hoàn chỉnh — cài 1 lần, chạy mãi.</p>
+      </div>
+      <div class="grid">
+        <article class="card" style="--cat:var(--sec-security)">
+          <div class="card-top"><div class="mono-tile">AN</div><div><h3>Anti Nuke</h3><span class="chip">bảo mật</span></div></div>
+          <p>Chặn phá server: giới hạn xoá kênh / ban hàng loạt, whitelist admin tin cậy, có nút khẩn cấp lockdown.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-security)">
+          <div class="card-top"><div class="mono-tile">AS</div><div><h3>Anti Scam</h3><span class="chip">bảo mật</span></div></div>
+          <p>Bắt link giả mạo Discord/Steam, tin "free nitro", nick bị hack — tự xoá, timeout và kick theo điểm nghi ngờ.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-security)">
+          <div class="card-top"><div class="mono-tile">FL</div><div><h3>Filter</h3><span class="chip">bảo mật</span></div></div>
+          <p>Lọc từ cấm, chặn link lạ &amp; lời mời server khác, chống spam và tag @everyone bậy.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-manage)">
+          <div class="card-top"><div class="mono-tile">MD</div><div><h3>Mod</h3><span class="chip">quản lý</span></div></div>
+          <p>Kick, ban, mute, clear chat, khoá kênh có hẹn giờ — đủ đồ nghề xử lý thành viên nhanh gọn.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-manage)">
+          <div class="card-top"><div class="mono-tile">RL</div><div><h3>Roles</h3><span class="chip">quản lý</span></div></div>
+          <p>Role mẫu 1 chạm, bảng tự chọn role, xác minh người mới, chọn game &amp; ngôn ngữ ẩn/hiện khu vực.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-manage)">
+          <div class="card-top"><div class="mono-tile">BD</div><div><h3>Builder</h3><span class="chip">quản lý</span></div></div>
+          <p>Dựng nguyên cấu trúc server từ file mẫu, hoặc chỉ thêm kênh còn thiếu mà giữ nguyên mọi thứ.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-community)">
+          <div class="card-top"><div class="mono-tile">WC</div><div><h3>Welcome</h3><span class="chip">cộng đồng</span></div></div>
+          <p>Chào / tạm biệt tuỳ biến, kênh đếm thành viên tự cập nhật, cảm ơn Booster có bảng vinh danh.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-community)">
+          <div class="card-top"><div class="mono-tile">GW</div><div><h3>Giveaway</h3><span class="chip">cộng đồng</span></div></div>
+          <p>Tổ chức giveaway, tự quay thưởng đúng giờ, yêu cầu role tham gia, reroll &amp; kết thúc sớm được.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-community)">
+          <div class="card-top"><div class="mono-tile">SH</div><div><h3>Shop &amp; Ticket</h3><span class="chip">cộng đồng</span></div></div>
+          <p>Mua bán acc game bằng ticket, đăng bài có nút Mua, mã QR thanh toán, feedback chỉ cho người đã mua.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-utility)">
+          <div class="card-top"><div class="mono-tile">SE</div><div><h3>Sticker &amp; Emoji</h3><span class="chip">tiện ích</span></div></div>
+          <p>Tự thêm sticker meme &amp; emoji game (Genshin, HSR, ZZZ, Minecraft...) từ ảnh, link hay chuột phải tin nhắn.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-utility)">
+          <div class="card-top"><div class="mono-tile">HY</div><div><h3>HoYo Check-in</h3><span class="chip">tiện ích</span></div></div>
+          <p>Tự điểm danh HoYoLAB mỗi ngày (Genshin, HSR, ZZZ, HI3, ToT) — tối đa 5 acc / người, không lưu mật khẩu.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-utility);border-style:dashed;display:flex;align-items:center;justify-content:center;text-align:center">
+          <div><div class="mono-tile" style="margin:0 auto 12px">+</div><h3 style="margin-bottom:6px">Bot theo yêu cầu</h3><p>Cần tính năng riêng? Mình code được.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="dich-vu">
+      <div class="sec-head">
+        <span class="sec-tag">dịch vụ // services</span>
+        <h2>Mình nhận làm gì</h2>
+        <p>Ngoài làm bot, mình còn nhận cày thuê game HoYoverse. Giá tuỳ nhu cầu — cứ inbox mình báo giá trước khi làm nhé.</p>
+      </div>
+      <div class="svc">
+        <article class="svc-card" style="--cat:var(--accent)">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+          <h3>Tạo bot Discord</h3>
+          <p>Build bot theo yêu cầu cho server của bạn: quản lý, bảo mật, shop, tiện ích game... Có sẵn bộ 11 bot bên trên để tham khảo.</p>
+          <span class="svc-tags">theo yêu cầu · tự host · tiếng Việt</span>
+        </article>
+        <article class="svc-card" style="--cat:var(--aqua)">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <h3>Cày thuê Genshin &amp; HSR</h3>
+          <p>Genshin Impact &amp; Honkai: Star Rail — điểm danh, nhiệm vụ ngày/tuần, cày tài nguyên, lên level, chạy event, Vực Sâu / Hồi Ức Hỗn Độn. Uy tín, báo giá trước.</p>
+          <span class="svc-tags">GS · HSR · uy tín · nhận theo yêu cầu</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="cach-lam">
+      <div class="sec-head">
+        <span class="sec-tag">cách mình làm // approach</span>
+        <h2>Làm cho người không rành kỹ thuật vẫn xài được</h2>
+      </div>
+      <div class="feat">
+        <div class="f"><div class="k">01 · dễ dùng</div><h4>Bấm nút, không cần nhớ lệnh</h4><p>Mọi thứ có bảng nút bấm &amp; <code>/help</code> tiếng Việt. Thành viên tự liên kết, tự dùng.</p></div>
+        <div class="f"><div class="k">02 · ổn định</div><h4>Tự host, chạy 24/7</h4><p>Chạy trên VPS riêng, tự bật lại khi sập hay reboot — không rớt giữa chừng.</p></div>
+        <div class="f"><div class="k">03 · an toàn</div><h4>Bảo mật là mặc định</h4><p>Không lưu mật khẩu người dùng, token để riêng, có sẵn lớp chống nuke &amp; chống scam.</p></div>
+        <div class="f"><div class="k">04 · gọn gàng</div><h4>Một bộ, lắp vào là chạy</h4><p>11 bot phối hợp với nhau, cài một lần, cập nhật nhẹ nhàng, không chồng chéo.</p></div>
+      </div>
+    </section>
+
+    <section id="tuyen-dung">
+      <div class="recruit">
+        <div class="recruit-main">
+          <span class="recruit-pill"><span class="pdot"></span>đang tuyển · thông báo khi có slot</span>
+          <h3>Tuyển nhân viên Discord</h3>
+          <p>Thỉnh thoảng mình cần thêm người phụ quản lý &amp; hỗ trợ cộng đồng. Chưa mở slot cố định — khi có nhu cầu mình sẽ thông báo ngay trong server. Theo dõi để không bỏ lỡ nhé!</p>
+        </div>
+        <a class="btn ghost" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Theo dõi server ↗</a>
+      </div>
+    </section>
+
+    <section id="thue">
+      <div class="contact">
+        <h2>Cần bot, cày thuê, hay muốn vào team?</h2>
+        <p>Nhắn mình trên Discord — tạo bot theo yêu cầu, cày thuê Genshin / HSR, hay hỏi về tuyển dụng. Cứ vào server rồi inbox <b style="color:var(--ink)">DEV_Trisr</b> nhé.</p>
+        <div class="invite">
+          <span class="link">🔗 discord.gg/<b>JUeDUaZTF</b></span>
+          <button id="copy" type="button">Copy link</button>
+        </div>
+        <div class="handle">DM: <b>DEV_Trisr</b> &nbsp;·&nbsp; tạo bot · cày thuê GS/HSR</div>
+        <a class="btn primary" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Vào server &amp; nhắn mình →</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="fb">DEV_Trisr<b>/</b>bot-studio · xây bằng tình yêu game <span class="star">★</span></div>
+      <div class="fb">© 2026 · dev in tri</div>
+    </footer>
+  </div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv = document.getElementById("stars");
+  if(cv){
+    var ctx = cv.getContext("2d"), stars = [], w=0, h=0, dpr=Math.min(window.devicePixelRatio||1,2);
+    function build(){
+      w = cv.width = Math.floor(innerWidth*dpr);
+      h = cv.height = Math.floor(innerHeight*dpr);
+      cv.style.width = innerWidth+"px"; cv.style.height = innerHeight+"px";
+      var n = Math.min(150, Math.floor(innerWidth*innerHeight/9000));
+      stars = [];
+      for(var i=0;i<n;i++){
+        stars.push({
+          x:Math.random()*w, y:Math.random()*h,
+          r:(Math.random()*1.3+0.3)*dpr,
+          a:Math.random()*0.6+0.2,
+          tw:Math.random()*0.02+0.004,
+          vy:(Math.random()*0.12+0.02)*dpr,
+          big:Math.random()<0.08
+        });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<stars.length;i++){
+        var s=stars[i];
+        s.a += s.tw * s.dir;
+        if(s.a>0.85){s.a=0.85;s.dir=-1} else if(s.a<0.15){s.a=0.15;s.dir=1}
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,6.283);
+        if(s.big){
+          ctx.fillStyle="rgba(255,158,203,"+s.a+")";
+          ctx.shadowColor="rgba(255,77,157,0.9)"; ctx.shadowBlur=8*dpr;
+        }else{
+          ctx.fillStyle="rgba(236,233,245,"+s.a+")"; ctx.shadowBlur=0;
+        }
+        ctx.fill();
+        if(!reduce){ s.y += s.vy; if(s.y>h+2){s.y=-2; s.x=Math.random()*w} }
+      }
+      ctx.shadowBlur=0;
+    }
+    function loop(){ draw(); requestAnimationFrame(loop); }
+    build();
+    stars.forEach(function(s){ s.dir = Math.random()<0.5?-1:1; });
+    if(reduce){ draw(); } else { loop(); }
+    var rt; addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(function(){ build(); stars.forEach(function(s){s.dir=Math.random()<0.5?-1:1;}); if(reduce) draw(); },200); });
+  }
+
+  var btn = document.getElementById("copy");
+  if(btn){
+    btn.addEventListener("click", function(){
+      var url = "https://discord.gg/JUeDUaZTF";
+      function ok(){ var t=btn.textContent; btn.textContent="Đã copy ✓"; setTimeout(function(){btn.textContent=t;},1600); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(ok).catch(function(){ ok(); });
+      } else { ok(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
