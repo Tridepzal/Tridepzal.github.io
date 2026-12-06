@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
 (function(){var d=document.documentElement;d.className+=" js";
- try{var t=localStorage.getItem("theme");if(t===null)t="crimson";if(t&&t!=="nebula")d.setAttribute("data-theme",t);}catch(e){try{d.setAttribute("data-theme","crimson");}catch(x){}}
+ var P=["nebula","cyber","mint","sunset","amethyst","ruby","gold","crimson"];
+ try{var t=localStorage.getItem("theme");if(t===null){t=P[Math.floor(Math.random()*P.length)];window.__gachaTheme=t;}if(t&&t!=="nebula")d.setAttribute("data-theme",t);else d.removeAttribute("data-theme");}catch(e){try{d.setAttribute("data-theme","crimson");}catch(x){}}
 })();
 </script>
 <title>DEV_Trisr Bot Studio</title>
@@ -595,7 +596,8 @@
     if(save){ try{ localStorage.setItem("theme",t); }catch(e){} }
   }
   dots.forEach(function(d){ d.addEventListener("click",function(){ apply(d.getAttribute("data-theme"),true); }); });
-  var saved="crimson"; try{ var ls=localStorage.getItem("theme"); saved = ls===null ? "crimson" : ls; }catch(e){}
+  var saved=null; try{ saved = localStorage.getItem("theme"); }catch(e){}
+  if(saved===null) saved = window.__gachaTheme || "crimson"; /* gacha: dùng màu đã random sẵn ở <head> */
   apply(saved,false);
 })();
 
@@ -761,7 +763,8 @@
     html.classList.add("vbg");
   }
   opts.forEach(function(o){ o.addEventListener("click",function(){ apply(o.getAttribute("data-bg"),true); }); });
-  var b="vortex"; try{ var s=localStorage.getItem("bg"); if(s!==null) b=s; }catch(e){}
+  var b=null; try{ var s=localStorage.getItem("bg"); if(s!==null) b=s; }catch(e){}
+  if(b===null){ var BG=["stars","vortex","blackhole","flowers"]; b=BG[Math.floor(Math.random()*BG.length)]; } /* gacha: random nền khi chưa chọn */
   if(reduce) b="stars";
   apply(b,false);
 })();
