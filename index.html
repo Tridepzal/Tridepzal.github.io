@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.className+=" js";</script>
+<script>
+(function(){var d=document.documentElement;d.className+=" js";
+ try{var t=localStorage.getItem("theme");if(t===null)t="crimson";if(t&&t!=="nebula")d.setAttribute("data-theme",t);}catch(e){try{d.setAttribute("data-theme","crimson");}catch(x){}}
+})();
+</script>
 <title>DEV_Trisr Bot Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,15 +166,6 @@
   .svc-card p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.6}
   .svc-tags{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
 
-  /* ---------- recruit ---------- */
-  .recruit{display:flex;flex-wrap:wrap;align-items:center;gap:22px;justify-content:space-between;border:1px solid var(--line-2);border-left:3px solid var(--gold);border-radius:18px;padding:26px 28px;background:linear-gradient(100deg,#ffd27a12,transparent 62%),var(--bg-raised)}
-  .recruit-main{flex:1 1 320px;min-width:0}
-  .recruit-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;color:var(--gold);border:1px solid #ffd27a44;background:#ffd27a12;padding:6px 12px;border-radius:999px;margin-bottom:14px}
-  .recruit-pill .pdot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pulse 1.8s ease-in-out infinite}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-  .recruit h3{font-family:var(--font-display);font-weight:700;font-size:clamp(20px,3.4vw,26px);margin:0 0 10px}
-  .recruit p{margin:0;color:var(--muted);font-size:15px;max-width:62ch}
-
   /* ---------- load motion ---------- */
   @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   .anim{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
@@ -185,7 +180,6 @@
   @media (prefers-reduced-motion:reduce){
     .anim{animation:none}
     .btn.primary:hover,.card:hover,.svc-card:hover{transform:none}
-    .recruit-pill .pdot{animation:none}
     .snd.on .eq i{animation:none!important;height:9px}
   }
 
@@ -212,14 +206,37 @@
   html[data-theme="amethyst"]{--accent:#b76dff;--accent-soft:#ddc7ff;--glow-1:#b76dff;--glow-2:#7b4dff;--glow-3:#ff6ad5}
   html[data-theme="ruby"]{--accent:#ff3b63;--accent-soft:#ffa3b5;--glow-1:#ff3b63;--glow-2:#ff6a4d;--glow-3:#b76dff}
   html[data-theme="gold"]{--accent:#f7b733;--accent-soft:#ffe3a0;--glow-1:#f7b733;--glow-2:#ff9d54;--glow-3:#ffd27a}
+  html[data-theme="crimson"]{--accent:#ff2e4d;--accent-soft:#ff8a9c;--glow-1:#ff2e4d;--glow-2:#b11226;--glow-3:#ff6a4d}
 
-  /* ---------- theme picker ---------- */
-  .nav-right{display:flex;align-items:center;gap:14px}
-  .themes{display:inline-flex;align-items:center;gap:7px}
-  .th{width:17px;height:17px;border-radius:50%;background:var(--d);border:2px solid transparent;cursor:pointer;padding:0;transition:transform .18s,box-shadow .18s,border-color .18s}
-  .th:hover{transform:scale(1.18)}
+  /* ---------- video background ---------- */
+  .bgvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;pointer-events:none}
+  .bg-dim{position:fixed;inset:0;background:linear-gradient(180deg,#0a0912c2,#0a0912de);opacity:0;transition:opacity .9s ease;pointer-events:none}
+  html.vbg .bgvid,html.vbg .bg-dim{opacity:1}
+  html.vbg #stars{opacity:0;transition:opacity .6s ease}
+
+  /* ---------- skin panel (theme + background) ---------- */
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .skin{position:relative}
+  .skin-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line-2);background:#ffffff08;padding:8px 13px;border-radius:999px;cursor:pointer;transition:color .2s,border-color .2s,box-shadow .2s}
+  .skin-btn:hover,.skin-btn[aria-expanded="true"]{color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+  .skin-btn svg{width:15px;height:15px;flex:none}
+  .skin-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:70;width:264px;padding:16px;border:1px solid var(--line-2);border-radius:16px;background:color-mix(in srgb,var(--bg-raised) 95%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 26px 64px -26px #000;animation:spop .18s ease both}
+  .skin-panel[hidden]{display:none}
+  @keyframes spop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .sp-row+.sp-row{margin-top:16px}
+  .sp-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  .themes{display:flex;flex-wrap:wrap;gap:10px}
+  .th{width:22px;height:22px;border-radius:50%;background:var(--d);border:2px solid transparent;cursor:pointer;padding:0;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .th:hover{transform:scale(1.15)}
   .th.sel{border-color:var(--ink);box-shadow:0 0 10px var(--d)}
-  @media (max-width:520px){ .themes{gap:6px} .th{width:15px;height:15px} .nav-right{gap:10px} }
+  .bgs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .bgopt{position:relative;height:54px;border-radius:10px;border:2px solid var(--line-2);overflow:hidden;cursor:pointer;padding:0;background:radial-gradient(circle at 30% 30%,#1b1730,#0a0912);display:flex;align-items:center;justify-content:center;transition:border-color .18s,box-shadow .18s}
+  .bgopt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
+  .bgopt span{position:relative;z-index:1;font-family:var(--font-mono);font-size:11px;color:#fff;text-shadow:0 1px 3px #000;background:#00000055;padding:2px 8px;border-radius:999px}
+  .bgopt[data-bg="stars"] span{background:none}
+  .bgopt:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line-2))}
+  .bgopt.sel{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+  @media (max-width:860px){ .skin-btn span{display:none} .skin-btn{padding:9px} .skin-panel{width:240px} }
 
   /* ---------- scroll reveal ---------- */
   html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -286,6 +303,8 @@
 </head>
 <body>
   <div class="sky" aria-hidden="true">
+    <video id="bgvid" class="bgvid" muted loop playsinline preload="none"></video>
+    <div class="bg-dim"></div>
     <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
   </div>
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -300,14 +319,35 @@
         <a href="#thue">Liên hệ</a>
       </div>
       <div class="nav-right">
-        <div class="themes" role="group" aria-label="Đổi màu giao diện">
-          <button class="th" type="button" data-theme="nebula" style="--d:#ff4d9d" title="Nebula" aria-label="Theme Nebula"></button>
-          <button class="th" type="button" data-theme="cyber" style="--d:#35c9ff" title="Cyber" aria-label="Theme Cyber"></button>
-          <button class="th" type="button" data-theme="mint" style="--d:#4fe39b" title="Mint" aria-label="Theme Mint"></button>
-          <button class="th" type="button" data-theme="sunset" style="--d:#ff9d54" title="Sunset" aria-label="Theme Sunset"></button>
-          <button class="th" type="button" data-theme="amethyst" style="--d:#b76dff" title="Amethyst" aria-label="Theme Amethyst"></button>
-          <button class="th" type="button" data-theme="ruby" style="--d:#ff3b63" title="Ruby" aria-label="Theme Ruby"></button>
-          <button class="th" type="button" data-theme="gold" style="--d:#f7b733" title="Gold" aria-label="Theme Gold"></button>
+        <div class="skin">
+          <button class="skin-btn" id="skinBtn" type="button" aria-expanded="false" aria-controls="skinPanel" title="Đổi giao diện">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 1 0 0 20c.6 0 1-.5 1-1 0-.3-.1-.5-.3-.7-.2-.3-.3-.5-.3-.8 0-.6.4-1 1-1h1.3a4 4 0 0 0 4-4c0-4.4-3.9-7.5-7.7-7.5Z"/></svg>
+            <span>Giao diện</span>
+          </button>
+          <div class="skin-panel" id="skinPanel" hidden>
+            <div class="sp-row">
+              <div class="sp-label">Màu chủ đạo</div>
+              <div class="themes" role="group" aria-label="Đổi màu giao diện">
+                <button class="th" type="button" data-theme="crimson" style="--d:#ff2e4d" title="Crimson" aria-label="Theme Crimson"></button>
+                <button class="th" type="button" data-theme="nebula" style="--d:#ff4d9d" title="Nebula" aria-label="Theme Nebula"></button>
+                <button class="th" type="button" data-theme="cyber" style="--d:#35c9ff" title="Cyber" aria-label="Theme Cyber"></button>
+                <button class="th" type="button" data-theme="mint" style="--d:#4fe39b" title="Mint" aria-label="Theme Mint"></button>
+                <button class="th" type="button" data-theme="sunset" style="--d:#ff9d54" title="Sunset" aria-label="Theme Sunset"></button>
+                <button class="th" type="button" data-theme="amethyst" style="--d:#b76dff" title="Amethyst" aria-label="Theme Amethyst"></button>
+                <button class="th" type="button" data-theme="ruby" style="--d:#ff3b63" title="Ruby" aria-label="Theme Ruby"></button>
+                <button class="th" type="button" data-theme="gold" style="--d:#f7b733" title="Gold" aria-label="Theme Gold"></button>
+              </div>
+            </div>
+            <div class="sp-row">
+              <div class="sp-label">Nền động</div>
+              <div class="bgs" role="group" aria-label="Đổi nền">
+                <button class="bgopt" type="button" data-bg="stars" title="Sao (nhẹ nhất)"><span>✦ Sao</span></button>
+                <button class="bgopt" type="button" data-bg="vortex" title="Cosmic Vortex"><img src="bg/vortex.jpg" alt=""><span>Vortex</span></button>
+                <button class="bgopt" type="button" data-bg="blackhole" title="Black Hole"><img src="bg/blackhole.jpg" alt=""><span>Black Hole</span></button>
+                <button class="bgopt" type="button" data-bg="flowers" title="Sea of Flowers"><img src="bg/flowers.jpg" alt=""><span>Flowers</span></button>
+              </div>
+            </div>
+          </div>
         </div>
         <a class="nav-cta" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">tham gia server ↗</a>
       </div>
@@ -397,7 +437,7 @@
       <div class="sec-head reveal">
         <span class="sec-tag">dịch vụ // services</span>
         <h2>Mình nhận làm gì</h2>
-        <p>Ngoài làm bot, mình còn nhận cày thuê game HoYoverse và làm pack Minecraft theo yêu cầu. Giá tuỳ nhu cầu — cứ inbox mình báo giá trước khi làm nhé.</p>
+        <p>Ngoài làm bot, mình còn nhận cày thuê game HoYoverse, làm pack Minecraft và set up Linux / VPS theo yêu cầu. Giá tuỳ nhu cầu — cứ inbox mình báo giá trước khi làm nhé.</p>
       </div>
       <div class="svc reveal stagger">
         <article class="svc-card" style="--cat:var(--accent)">
@@ -417,6 +457,12 @@
           <h3>Pack Minecraft theo yêu cầu</h3>
           <p>Nhận làm pack Minecraft theo ý bạn: resource / texture pack, skin, map, add-on... thiết kế riêng cho server hay cá nhân. Báo giá trước khi làm nhé.</p>
           <span class="svc-tags">resource · texture · skin · map · theo yêu cầu</span>
+        </article>
+        <article class="svc-card" style="--cat:#58a6ff">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 16h4"/></svg></div>
+          <h3>Set up Linux theo yêu cầu</h3>
+          <p>Cài &amp; cấu hình Linux / VPS theo yêu cầu: dựng server, cài dịch vụ, chạy bot &amp; tool 24/7, tự bật lại khi reboot, bảo mật cơ bản. Hướng dẫn tận tình.</p>
+          <span class="svc-tags">VPS · server · tự host · 24/7</span>
         </article>
       </div>
     </section>
@@ -445,27 +491,16 @@
       </div>
     </section>
 
-    <section id="tuyen-dung">
-      <div class="recruit reveal">
-        <div class="recruit-main">
-          <span class="recruit-pill"><span class="pdot"></span>đang tuyển · thông báo khi có slot</span>
-          <h3>Tuyển nhân viên Discord</h3>
-          <p>Thỉnh thoảng mình cần thêm người phụ quản lý &amp; hỗ trợ cộng đồng. Chưa mở slot cố định — khi có nhu cầu mình sẽ thông báo ngay trong server. Theo dõi để không bỏ lỡ nhé!</p>
-        </div>
-        <a class="btn ghost" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Theo dõi server ↗</a>
-      </div>
-    </section>
-
     <section id="thue">
       <div class="contact reveal">
-        <h2>Cần bot, cày thuê, hay muốn vào team?</h2>
-        <p>Nhắn mình trên Discord — tạo bot theo yêu cầu, cày thuê Genshin / HSR, làm pack Minecraft, hay hỏi về tuyển dụng. Cứ vào server rồi inbox <b style="color:var(--ink)">DEV_Trisr</b> nhé.</p>
+        <h2>Vào Discord mình chơi cho vui! 🎮</h2>
+        <p>Server cộng đồng game của mình — vào <b style="color:var(--ink)">chơi game</b>, <b style="color:var(--ink)">nhận bot</b>, hứng <b style="color:var(--ink)">tool free</b> &amp; <b style="color:var(--ink)">GS free</b>, giao lưu vui chơi. Cần tạo bot · cày thuê GS/HSR · pack Minecraft · set up Linux thì cứ inbox <b style="color:var(--ink)">DEV_Trisr</b> nhé!</p>
         <div class="invite">
           <span class="link">🔗 discord.gg/<b>JUeDUaZTF</b></span>
           <button id="copy" type="button">Copy link</button>
         </div>
-        <div class="handle">DM: <b>DEV_Trisr</b> &nbsp;·&nbsp; tạo bot · cày thuê GS/HSR · pack MC</div>
-        <a class="btn primary" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Vào server &amp; nhắn mình →</a>
+        <div class="handle">DM: <b>DEV_Trisr</b> &nbsp;·&nbsp; bot · cày thuê GS/HSR · pack MC · set up Linux</div>
+        <a class="btn primary" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Vào server chơi liền →</a>
       </div>
     </section>
 
@@ -528,7 +563,7 @@
       }
       ctx.shadowBlur=0;
     }
-    function loop(){ draw(); requestAnimationFrame(loop); }
+    function loop(){ if(!window.__vbgOn) draw(); requestAnimationFrame(loop); }
     build();
     stars.forEach(function(s){ s.dir = Math.random()<0.5?-1:1; });
     if(reduce){ draw(); } else { loop(); }
@@ -549,7 +584,7 @@
 
 /* ---------- theme switcher ---------- */
 (function(){
-  var THEMES=["nebula","cyber","mint","sunset","amethyst","ruby","gold"];
+  var THEMES=["nebula","cyber","mint","sunset","amethyst","ruby","gold","crimson"];
   var dots=document.querySelectorAll(".th");
   if(!dots.length) return;
   function apply(t,save){
@@ -560,7 +595,7 @@
     if(save){ try{ localStorage.setItem("theme",t); }catch(e){} }
   }
   dots.forEach(function(d){ d.addEventListener("click",function(){ apply(d.getAttribute("data-theme"),true); }); });
-  var saved="nebula"; try{ saved=localStorage.getItem("theme")||"nebula"; }catch(e){}
+  var saved="crimson"; try{ var ls=localStorage.getItem("theme"); saved = ls===null ? "crimson" : ls; }catch(e){}
   apply(saved,false);
 })();
 
@@ -691,9 +726,6 @@
     try{localStorage.setItem("snd","off");}catch(e){}
   }
   sndBtn.addEventListener("click",function(){ running?off():on(); });
-  document.querySelectorAll(".btn, .nav-cta, #copy").forEach(function(el){
-    el.addEventListener("click",function(){ blip(540); });
-  });
   var want=null; try{ want=localStorage.getItem("snd"); }catch(e){}
   if(want==="on"){
     var kick=function(e){
@@ -703,6 +735,79 @@
     };
     window.addEventListener("pointerdown",kick); window.addEventListener("keydown",kick);
   }
+})();
+
+/* ---------- video background switcher ---------- */
+(function(){
+  var html=document.documentElement, vid=document.getElementById("bgvid");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SRC={vortex:"bg/vortex",blackhole:"bg/blackhole",flowers:"bg/flowers"};
+  var opts=document.querySelectorAll(".bgopt");
+  function apply(b,save){
+    if(b!=="stars" && !SRC[b]) b="vortex";
+    opts.forEach(function(o){ o.classList.toggle("sel", o.getAttribute("data-bg")===b); });
+    if(save){ try{ localStorage.setItem("bg",b); }catch(e){} }
+    window.__vbgOn = (b!=="stars");
+    if(b==="stars"){
+      html.classList.remove("vbg");
+      if(vid){ try{ vid.pause(); }catch(e){} }
+      return;
+    }
+    if(vid){
+      vid.poster=SRC[b]+".jpg";
+      if(vid.getAttribute("data-cur")!==b){ vid.setAttribute("data-cur",b); vid.src=SRC[b]+".mp4"; try{ vid.load(); }catch(e){} }
+      var p=vid.play(); if(p&&p.catch){ p.catch(function(){}); }
+    }
+    html.classList.add("vbg");
+  }
+  opts.forEach(function(o){ o.addEventListener("click",function(){ apply(o.getAttribute("data-bg"),true); }); });
+  var b="vortex"; try{ var s=localStorage.getItem("bg"); if(s!==null) b=s; }catch(e){}
+  if(reduce) b="stars";
+  apply(b,false);
+})();
+
+/* ---------- skin panel open/close ---------- */
+(function(){
+  var btn=document.getElementById("skinBtn"), panel=document.getElementById("skinPanel");
+  if(!btn||!panel) return;
+  function set(open){ panel.hidden=!open; btn.setAttribute("aria-expanded",open?"true":"false"); }
+  btn.addEventListener("click",function(){ set(panel.hidden); });
+  document.addEventListener("click",function(e){
+    if(panel.hidden) return;
+    if(panel.contains(e.target) || btn.contains(e.target)) return;
+    set(false);
+  });
+  document.addEventListener("keydown",function(e){ if((e.key==="Escape"||e.keyCode===27) && !panel.hidden) set(false); });
+})();
+
+/* ---------- click sound (game UI, independent of music) ---------- */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return;
+  var actx=null;
+  function ensure(){ if(!actx){ try{ actx=new AC(); }catch(e){ return null; } } if(actx.state==="suspended"){ try{ actx.resume(); }catch(e){} } return actx; }
+  function click(){
+    var c=ensure(); if(!c) return;
+    var now=c.currentTime;
+    var o=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter();
+    o.type="square"; o.frequency.setValueAtTime(900,now); o.frequency.exponentialRampToValueAtTime(430,now+0.05);
+    f.type="lowpass"; f.frequency.value=2800;
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.exponentialRampToValueAtTime(0.055,now+0.004);
+    g.gain.exponentialRampToValueAtTime(0.0003,now+0.09);
+    o.connect(f); f.connect(g); g.connect(c.destination);
+    o.start(now); o.stop(now+0.1);
+    var o2=c.createOscillator(), g2=c.createGain();
+    o2.type="triangle"; o2.frequency.value=1600;
+    g2.gain.setValueAtTime(0.028,now); g2.gain.exponentialRampToValueAtTime(0.0003,now+0.03);
+    o2.connect(g2); g2.connect(c.destination);
+    o2.start(now); o2.stop(now+0.04);
+  }
+  var SEL=".btn,.nav-cta,.nav-links a,.th,.bgopt,.skin-btn,#copy,#snd,.gal-item,.lb-x";
+  document.addEventListener("click",function(e){
+    var t=e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if(t) click();
+  },{passive:true});
 })();
 
 /* ---------- gallery: tự load ảnh từ images/gallery/ trên GitHub ---------- */
