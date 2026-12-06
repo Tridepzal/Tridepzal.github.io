@@ -642,100 +642,53 @@
   },{passive:true});
 })();
 
-/* ---------- ambient audio (Web Audio API, no files) ---------- */
+/* ---------- background music (mp3 instrumental, auto-play on first gesture) ---------- */
 (function(){
   var sndBtn=document.getElementById("snd");
   if(!sndBtn) return;
-  var AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC){ sndBtn.style.display="none"; return; }
-  var actx,master,rev,filter,padGain,padOsc=[],lfo,lfoGain,
-      running=false,started=false,twTimer=null,chordTimer=null,chordIx=0,suspendT=null;
-  var PENTA=[440,523.25,587.33,659.25,783.99,880,1046.5];
-  var CHORDS=[[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66],[130.81,196,261.63]];
-
-  function reverbIR(){
-    var len=Math.floor(actx.sampleRate*2.6), buf=actx.createBuffer(2,len,actx.sampleRate);
-    for(var c=0;c<2;c++){ var d=buf.getChannelData(c);
-      for(var i=0;i<len;i++){ d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8); } }
-    var cv=actx.createConvolver(); cv.buffer=buf; return cv;
+  var SRC="audio/bg-music.mp3", VOL=0.38;
+  var audio=null, running=false, fadeT=null, ok=true;
+  function mk(){
+    audio=new Audio(SRC);
+    audio.loop=true; audio.preload="none"; audio.volume=0;
+    audio.addEventListener("error",function(){ ok=false; sndBtn.style.display="none"; });
   }
-  function build(){
-    actx=new AC();
-    master=actx.createGain(); master.gain.value=0;
-    var comp=actx.createDynamicsCompressor();
-    master.connect(comp); comp.connect(actx.destination);
-    rev=reverbIR(); var rg=actx.createGain(); rg.gain.value=0.75; rev.connect(rg); rg.connect(master);
-    filter=actx.createBiquadFilter(); filter.type="lowpass"; filter.frequency.value=680; filter.Q.value=1;
-    padGain=actx.createGain(); padGain.gain.value=0.14;
-    filter.connect(padGain); padGain.connect(master); padGain.connect(rev);
-    var ch=CHORDS[0];
-    for(var i=0;i<3;i++){
-      var o=actx.createOscillator(); o.type=i===0?"triangle":"sine";
-      o.frequency.value=ch[i]; o.detune.value=(i-1)*6; o.connect(filter); o.start(); padOsc.push(o);
-    }
-    lfo=actx.createOscillator(); lfo.frequency.value=0.06;
-    lfoGain=actx.createGain(); lfoGain.gain.value=360;
-    lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start();
-    started=true;
-  }
-  function nextChord(){
-    chordIx=(chordIx+1)%CHORDS.length; var ch=CHORDS[chordIx],t=actx.currentTime;
-    for(var i=0;i<3;i++){ padOsc[i].frequency.setTargetAtTime(ch[i],t,2.4); }
-    chordTimer=setTimeout(nextChord,11000);
-  }
-  function twinkle(){
-    if(running){
-      var now=actx.currentTime, f=PENTA[(Math.random()*PENTA.length)|0];
-      var o=actx.createOscillator(); o.type=Math.random()<0.5?"sine":"triangle"; o.frequency.value=f;
-      var g=actx.createGain(); o.connect(g); g.connect(rev); g.connect(master);
-      var pk=0.035+Math.random()*0.05;
-      g.gain.setValueAtTime(0,now);
-      g.gain.linearRampToValueAtTime(pk,now+0.02);
-      g.gain.exponentialRampToValueAtTime(0.0008,now+2.2+Math.random()*1.2);
-      o.start(now); o.stop(now+3.8);
-    }
-    twTimer=setTimeout(twinkle,1900+Math.random()*2800);
-  }
-  function blip(freq){
-    if(!running||!actx) return;
-    var now=actx.currentTime;
-    var o=actx.createOscillator(); o.type="triangle"; o.frequency.value=freq;
-    var g=actx.createGain(); o.connect(g); g.connect(master);
-    g.gain.setValueAtTime(0,now);
-    g.gain.linearRampToValueAtTime(0.07,now+0.006);
-    g.gain.exponentialRampToValueAtTime(0.0005,now+0.13);
-    o.start(now); o.stop(now+0.17);
+  function fadeTo(target,done){
+    if(fadeT){ clearInterval(fadeT); fadeT=null; }
+    var step=(target-audio.volume)/12 || 0;
+    fadeT=setInterval(function(){
+      var v=audio.volume+step;
+      if(step===0 || (step>0&&v>=target) || (step<0&&v<=target)){ v=target; clearInterval(fadeT); fadeT=null; if(done) done(); }
+      audio.volume=Math.max(0,Math.min(1,v));
+    },45);
   }
   function on(){
-    if(!started) build();
-    if(suspendT){ clearTimeout(suspendT); suspendT=null; }
-    if(actx.state==="suspended") actx.resume();
-    running=true;
-    master.gain.cancelScheduledValues(actx.currentTime);
-    master.gain.setTargetAtTime(0.2,actx.currentTime,0.9);
-    if(!chordTimer) chordTimer=setTimeout(nextChord,11000);
-    if(!twTimer) twinkle();
+    if(!ok) return;
+    if(!audio) mk();
+    var p=audio.play(); if(p&&p.catch) p.catch(function(){});
+    running=true; fadeTo(VOL);
     sndBtn.classList.add("on"); sndBtn.setAttribute("aria-pressed","true"); sndBtn.title="Tắt nhạc nền";
-    try{localStorage.setItem("snd","on");}catch(e){}
+    try{ localStorage.setItem("snd","on"); }catch(e){}
   }
   function off(){
     running=false;
-    if(twTimer){clearTimeout(twTimer);twTimer=null;}
-    if(chordTimer){clearTimeout(chordTimer);chordTimer=null;}
-    if(actx){ master.gain.cancelScheduledValues(actx.currentTime); master.gain.setTargetAtTime(0,actx.currentTime,0.4);
-      suspendT=setTimeout(function(){ if(!running&&actx&&actx.suspend) actx.suspend(); },1400); }
+    if(audio){ fadeTo(0,function(){ try{ audio.pause(); }catch(e){} }); }
     sndBtn.classList.remove("on"); sndBtn.setAttribute("aria-pressed","false"); sndBtn.title="Bật nhạc nền";
-    try{localStorage.setItem("snd","off");}catch(e){}
+    try{ localStorage.setItem("snd","off"); }catch(e){}
   }
   sndBtn.addEventListener("click",function(){ running?off():on(); });
   var want=null; try{ want=localStorage.getItem("snd"); }catch(e){}
-  if(want==="on"){
+  if(want!=="off"){                 /* mặc định tự phát, trừ khi khách đã tự tắt */
     var kick=function(e){
       if(e&&e.target&&e.target.closest&&e.target.closest("#snd")) return;
       if(!running) on();
-      window.removeEventListener("pointerdown",kick); window.removeEventListener("keydown",kick);
+      window.removeEventListener("pointerdown",kick);
+      window.removeEventListener("keydown",kick);
+      window.removeEventListener("touchstart",kick);
     };
-    window.addEventListener("pointerdown",kick); window.addEventListener("keydown",kick);
+    window.addEventListener("pointerdown",kick);
+    window.addEventListener("keydown",kick);
+    window.addEventListener("touchstart",kick);
   }
 })();
 
