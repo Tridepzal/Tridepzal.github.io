@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#201230"/><stop offset="1" stop-color="#0a0912"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d9d"/><stop offset="1" stop-color="#b76dff"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="630" cy="140" r="205" fill="#ff4d9d" opacity="0.12"/>
+  <circle cx="150" cy="490" r="180" fill="#b76dff" opacity="0.11"/>
+  <g transform="translate(400 250)">
+    <circle r="92" fill="none" stroke="url(#ac)" stroke-width="8"/>
+    <circle r="10" fill="url(#ac)"/>
+    <path d="M0 -70 L26 0 L0 70 L-26 0 Z" fill="url(#ac)" opacity="0.9"/>
+    <path d="M0 -70 L0 70" stroke="#0a0912" stroke-width="4"/>
+  </g>
+  <text x="400" y="470" text-anchor="middle" fill="#efecf7" font-family="system-ui,sans-serif" font-size="48" font-weight="700" letter-spacing="1">SKIN &amp; MAP</text>
+  <text x="400" y="511" text-anchor="middle" fill="#9c94b8" font-family="ui-monospace,monospace" font-size="21">nhân vật · bản đồ · add-on</text>
+  <g transform="translate(40 40)">
+    <rect width="132" height="36" rx="18" fill="#ffffff12" stroke="#ffffff22"/>
+    <circle cx="22" cy="18" r="5" fill="#ffd27a"/>
+    <text x="40" y="24" fill="#ffd27a" font-family="ui-monospace,monospace" font-size="15">ẢNH MẪU</text>
+  </g>
+</svg>

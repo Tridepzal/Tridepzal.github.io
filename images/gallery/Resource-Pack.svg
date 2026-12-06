@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15122a"/><stop offset="1" stop-color="#0a0912"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd659"/><stop offset="1" stop-color="#4fe39b"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="640" cy="130" r="210" fill="#4fe39b" opacity="0.13"/>
+  <circle cx="150" cy="500" r="180" fill="#8fd659" opacity="0.10"/>
+  <g transform="translate(400 258)" stroke="url(#ac)" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 -96 L100 -42 L100 60 L0 114 L-100 60 L-100 -42 Z"/>
+    <path d="M-100 -42 L0 12 L100 -42"/>
+    <path d="M0 12 L0 114"/>
+  </g>
+  <text x="400" y="472" text-anchor="middle" fill="#efecf7" font-family="system-ui,sans-serif" font-size="48" font-weight="700" letter-spacing="1">RESOURCE PACK</text>
+  <text x="400" y="513" text-anchor="middle" fill="#9c94b8" font-family="ui-monospace,monospace" font-size="21">minecraft · theo yêu cầu</text>
+  <g transform="translate(40 40)">
+    <rect width="132" height="36" rx="18" fill="#ffffff12" stroke="#ffffff22"/>
+    <circle cx="22" cy="18" r="5" fill="#ffd27a"/>
+    <text x="40" y="24" fill="#ffd27a" font-family="ui-monospace,monospace" font-size="15">ẢNH MẪU</text>
+  </g>
+</svg>

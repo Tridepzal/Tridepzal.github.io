@@ -209,6 +209,9 @@
   html[data-theme="cyber"]{--accent:#35c9ff;--accent-soft:#9fe9ff;--glow-1:#35c9ff;--glow-2:#4d7bff;--glow-3:#2fd6c3}
   html[data-theme="mint"]{--accent:#4fe39b;--accent-soft:#aef7d2;--glow-1:#4fe39b;--glow-2:#36b98a;--glow-3:#8fd659}
   html[data-theme="sunset"]{--accent:#ff9d54;--accent-soft:#ffd27a;--glow-1:#ff7a4d;--glow-2:#ff4d9d;--glow-3:#ffd27a}
+  html[data-theme="amethyst"]{--accent:#b76dff;--accent-soft:#ddc7ff;--glow-1:#b76dff;--glow-2:#7b4dff;--glow-3:#ff6ad5}
+  html[data-theme="ruby"]{--accent:#ff3b63;--accent-soft:#ffa3b5;--glow-1:#ff3b63;--glow-2:#ff6a4d;--glow-3:#b76dff}
+  html[data-theme="gold"]{--accent:#f7b733;--accent-soft:#ffe3a0;--glow-1:#f7b733;--glow-2:#ff9d54;--glow-3:#ffd27a}
 
   /* ---------- theme picker ---------- */
   .nav-right{display:flex;align-items:center;gap:14px}
@@ -245,6 +248,40 @@
     html.js .reveal,html.js .reveal.stagger>*{opacity:1!important;transform:none!important;transition:none!important}
     .spark,.ripple{display:none}
   }
+
+  /* ---------- smooth scroll ---------- */
+  html{scroll-behavior:smooth}
+
+  /* ---------- nav links (tabs) ---------- */
+  .nav-links{display:flex;align-items:center;gap:22px;font-family:var(--font-mono);font-size:13px}
+  .nav-links a{color:var(--muted);text-decoration:none;transition:color .18s;position:relative;white-space:nowrap}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1.5px;background:var(--accent);border-radius:2px;transition:right .24s cubic-bezier(.2,.7,.2,1)}
+  .nav-links a:hover::after{right:0}
+  @media (max-width:860px){ .nav-links{display:none} }
+
+  /* ---------- gallery ---------- */
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .gal-item{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg-raised);aspect-ratio:4/3;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+  .gal-item:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 48%,var(--line));box-shadow:0 18px 40px -22px #000}
+  .gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .gal-item:hover img{transform:scale(1.07)}
+  .gal-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 13px 11px;font-family:var(--font-mono);font-size:12.5px;color:#fff;background:linear-gradient(0deg,#000b,transparent);opacity:0;transform:translateY(6px);transition:opacity .22s,transform .22s;text-transform:capitalize}
+  .gal-item:hover .gal-cap{opacity:1;transform:none}
+  .gal-load{grid-column:1/-1;text-align:center;color:var(--faint);font-family:var(--font-mono);font-size:13px;padding:34px}
+  .gal-msg{grid-column:1/-1;border:1px dashed var(--line-2);border-radius:16px;padding:40px 26px;text-align:center;color:var(--muted);font-size:15px;line-height:1.8}
+  .gal-msg b{color:var(--ink);font-weight:600}
+  .gal-msg code{font-family:var(--font-mono);font-size:13px;color:var(--accent-soft);background:#ffffff0f;padding:3px 8px;border-radius:6px}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed;inset:0;z-index:100;background:#060510ee;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:34px}
+  .lb.open{display:flex;animation:lbin .25s ease both}
+  @keyframes lbin{from{opacity:0}to{opacity:1}}
+  .lb img{max-width:92vw;max-height:84vh;border-radius:12px;box-shadow:0 34px 90px -22px #000;border:1px solid var(--line-2)}
+  .lb-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-family:var(--font-mono);font-size:13px;color:var(--muted);text-transform:capitalize}
+  .lb-x{position:absolute;top:18px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:#ffffff0f;color:var(--ink);font-size:19px;cursor:pointer;transition:border-color .18s,background .18s;display:grid;place-items:center}
+  .lb-x:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+  @media (prefers-reduced-motion:reduce){ .gal-item{animation:none} .gal-item:hover,.gal-item:hover img{transform:none} .lb.open{animation:none} }
 </style>
 </head>
 <body>
@@ -256,12 +293,21 @@
   <div class="wrap">
     <nav class="nav">
       <div class="brand"><span class="dot"></span><span>DEV_Trisr<b>/</b>bot-studio</span></div>
+      <div class="nav-links">
+        <a href="#bots">Bots</a>
+        <a href="#dich-vu">Dịch vụ</a>
+        <a href="#thu-vien">Thư viện</a>
+        <a href="#thue">Liên hệ</a>
+      </div>
       <div class="nav-right">
         <div class="themes" role="group" aria-label="Đổi màu giao diện">
           <button class="th" type="button" data-theme="nebula" style="--d:#ff4d9d" title="Nebula" aria-label="Theme Nebula"></button>
           <button class="th" type="button" data-theme="cyber" style="--d:#35c9ff" title="Cyber" aria-label="Theme Cyber"></button>
           <button class="th" type="button" data-theme="mint" style="--d:#4fe39b" title="Mint" aria-label="Theme Mint"></button>
           <button class="th" type="button" data-theme="sunset" style="--d:#ff9d54" title="Sunset" aria-label="Theme Sunset"></button>
+          <button class="th" type="button" data-theme="amethyst" style="--d:#b76dff" title="Amethyst" aria-label="Theme Amethyst"></button>
+          <button class="th" type="button" data-theme="ruby" style="--d:#ff3b63" title="Ruby" aria-label="Theme Ruby"></button>
+          <button class="th" type="button" data-theme="gold" style="--d:#f7b733" title="Gold" aria-label="Theme Gold"></button>
         </div>
         <a class="nav-cta" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">tham gia server ↗</a>
       </div>
@@ -375,6 +421,17 @@
       </div>
     </section>
 
+    <section id="thu-vien">
+      <div class="sec-head reveal">
+        <span class="sec-tag">thư viện // gallery</span>
+        <h2>Pack Minecraft mình đã làm</h2>
+        <p>Một vài sản phẩm &amp; mẫu thiết kế mình thực hiện. Thích phong cách nào cứ inbox mình làm pack riêng cho bạn nhé — bấm vào ảnh để xem lớn.</p>
+      </div>
+      <div class="gal" id="gal">
+        <div class="gal-load">Đang tải thư viện…</div>
+      </div>
+    </section>
+
     <section id="cach-lam">
       <div class="sec-head reveal">
         <span class="sec-tag">cách mình làm // approach</span>
@@ -422,6 +479,12 @@
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="snd-txt">nhạc nền</span>
   </button>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+    <button class="lb-x" id="lbx" type="button" aria-label="Đóng">✕</button>
+    <img id="lbimg" src="" alt="">
+    <div class="lb-cap" id="lbcap"></div>
+  </div>
 
 <script>
 (function(){
@@ -486,7 +549,7 @@
 
 /* ---------- theme switcher ---------- */
 (function(){
-  var THEMES=["nebula","cyber","mint","sunset"];
+  var THEMES=["nebula","cyber","mint","sunset","amethyst","ruby","gold"];
   var dots=document.querySelectorAll(".th");
   if(!dots.length) return;
   function apply(t,save){
@@ -640,6 +703,47 @@
     };
     window.addEventListener("pointerdown",kick); window.addEventListener("keydown",kick);
   }
+})();
+
+/* ---------- gallery: tự load ảnh từ images/gallery/ trên GitHub ---------- */
+(function(){
+  var box=document.getElementById("gal");
+  if(!box) return;
+  var REPO="Tridepzal/tridepzal.github.io", DIR="images/gallery", BRANCH="main";
+  var IMG=/\.(jpe?g|png|gif|webp|avif|svg)$/i;
+  function cap(name){ return name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\s+/g," ").trim(); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function empty(){
+    box.innerHTML='<div class="gal-msg">📸 <b>Thư viện đang chờ ảnh của bạn!</b><br>Thả ảnh vào thư mục <code>images/gallery/</code> trên GitHub là ảnh tự hiện ở đây.</div>';
+  }
+  var lb=document.getElementById("lb"), lbi=document.getElementById("lbimg"), lbc=document.getElementById("lbcap");
+  function openLb(url,c){ if(!lb){ window.open(url,"_blank"); return; } lbi.src=url; lbi.alt=c; lbc.textContent=c; lb.classList.add("open"); }
+  function closeLb(){ if(!lb) return; lb.classList.remove("open"); lbi.src=""; }
+  if(lb){
+    var x=document.getElementById("lbx");
+    if(x) x.addEventListener("click",closeLb);
+    lb.addEventListener("click",function(e){ if(e.target===lb) closeLb(); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape"||e.keyCode===27) closeLb(); });
+  }
+  function render(files){
+    var imgs=files.filter(function(f){ return f && f.type==="file" && IMG.test(f.name); });
+    if(!imgs.length){ empty(); return; }
+    imgs.sort(function(a,b){ return b.name.localeCompare(a.name,undefined,{numeric:true}); });
+    box.innerHTML="";
+    imgs.forEach(function(f,i){
+      var url=f.download_url||("https://raw.githubusercontent.com/"+REPO+"/"+BRANCH+"/"+DIR+"/"+encodeURIComponent(f.name));
+      var c=cap(f.name);
+      var d=document.createElement("div");
+      d.className="gal-item"; d.style.animationDelay=(i*0.05).toFixed(2)+"s";
+      d.innerHTML='<img loading="lazy" src="'+esc(url)+'" alt="'+esc(c)+'"><span class="gal-cap">'+esc(c)+'</span>';
+      d.addEventListener("click",function(){ openLb(url,c); });
+      box.appendChild(d);
+    });
+  }
+  fetch("https://api.github.com/repos/"+REPO+"/contents/"+DIR+"?ref="+BRANCH,{headers:{Accept:"application/vnd.github+json"}})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){ if(Array.isArray(d)) render(d); else empty(); })
+    .catch(function(){ empty(); });
 })();
 </script>
 </body>
