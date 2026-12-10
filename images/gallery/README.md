@@ -1,6 +1,8 @@
-# 📸 Thư viện ảnh / Gallery
+# 📸 Feedback & acc đã giao
 
-Thả ảnh vào **thư mục này** là web **tự động hiện** ở mục **Thư viện** — không cần sửa code!
+Thả ảnh vào **thư mục này** là web **tự động hiện** ở mục **Feedback & acc đã giao** — không cần sửa code!
+
+Dùng để đăng: ảnh **acc đã bán**, **feedback khách**, ảnh **giao dịch uy tín**...
 
 ## Cách thêm ảnh (trên GitHub)
 1. Vào thư mục này: `images/gallery/`
@@ -9,7 +11,7 @@ Thả ảnh vào **thư mục này** là web **tự động hiện** ở mục *
 4. Đợi ~1 phút, mở lại web là thấy ảnh 🎉
 
 ## Mẹo
-- **Tên file = tên hiển thị dưới ảnh.** Ví dụ `Castle-Medieval.png` → hiện **"Castle Medieval"**. Dùng dấu `-` thay cho khoảng trắng, nên đặt tên **không dấu** cho đẹp.
-- Ảnh **mới** (tên xếp sau theo bảng chữ cái) hiện **trước**. Muốn ghim ảnh lên đầu, đặt tên bắt đầu bằng số lớn, ví dụ `99-anh-dep.png`.
+- **Tên file = tên hiển thị dưới ảnh.** Ví dụ `Feedback-Khach-A.png` → hiện **"Feedback Khach A"**. Dùng dấu `-` thay khoảng trắng, nên đặt tên **không dấu** cho đẹp.
+- Ảnh **mới** (tên xếp sau theo bảng chữ cái) hiện **trước**. Muốn ghim ảnh lên đầu, đặt tên bắt đầu bằng số lớn, ví dụ `99-feedback-moi.png`.
 - Định dạng nhận: `.jpg .png .gif .webp .svg`
-- 2 ảnh `ẢNH MẪU` (Resource-Pack / Texture-Pack) là mẫu — cứ **xóa** khi đã có ảnh thật.
+- ⚠️ **Nhớ che thông tin nhạy cảm** (mật khẩu, mail đầy đủ, SĐT) trong ảnh feedback trước khi đăng công khai.
