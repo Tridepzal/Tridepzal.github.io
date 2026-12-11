@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+(function(){var d=document.documentElement;d.className+=" js";
+ var P=["esports","nebula","cyber","mint","sunset","amethyst","ruby","gold","crimson"];
+ try{var t=localStorage.getItem("theme");if(t===null){t=P[Math.floor(Math.random()*P.length)];window.__gachaTheme=t;}if(t&&t!=="esports")d.setAttribute("data-theme",t);else d.removeAttribute("data-theme");}catch(e){try{d.removeAttribute("data-theme");}catch(x){}}
+})();
+</script>
+<title>Trisr Genshin Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Ảnh game: Unsplash (miễn phí dùng) — images/art/*.jpg -->
+<style>
+  /* DEV_Trisr Bot Studio — ESPORTS edition. Display: Rajdhani (condensed, gamer),
+     body: Sora, labels: JetBrains Mono. Neon-green accent (base), 8 theme khác chọn tay.
+     HUD vibe: góc cắt (clip-path), ngoặc neon, số section to, ảnh game thật. */
+  :root{
+    color-scheme: dark;
+    --bg:#070a0f;
+    --bg-raised:#0e131c;
+    --bg-raised-2:#141b28;
+    --ink:#eef4f0;
+    --muted:#93a0b0;
+    --faint:#5c6a7c;
+    --line:#1b2432;
+    --line-2:#28384b;
+    --accent:#b6ff2e;
+    --accent-soft:#d8ff7a;
+    --aqua:#35e0ff;
+    --gold:#ffd27a;
+    --glow-1:#b6ff2e;
+    --glow-2:#23d5ff;
+    --glow-3:#8a5cff;
+    --sec-security:#ff6b8b;
+    --sec-manage:#8f7bff;
+    --sec-community:#35e0ff;
+    --sec-utility:#ffd27a;
+    --maxw:1120px;
+    --r:14px;
+    --notch:14px;
+    --font-display:"Rajdhani",system-ui,sans-serif;
+    --font-body:"Sora",system-ui,-apple-system,sans-serif;
+    --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* ambient glows + starfield behind everything */
+  .sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;transition:background .6s ease}
+  .glow.a{width:48vw;height:48vw;left:-12vw;top:-10vw;background:radial-gradient(circle,color-mix(in srgb,var(--glow-1) 30%,transparent),transparent 70%)}
+  .glow.b{width:40vw;height:40vw;right:-10vw;top:22vh;background:radial-gradient(circle,color-mix(in srgb,var(--glow-2) 24%,transparent),transparent 70%)}
+  .glow.c{width:36vw;height:36vw;left:30vw;bottom:-14vw;background:radial-gradient(circle,color-mix(in srgb,var(--glow-3) 20%,transparent),transparent 70%)}
+
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  /* cut-corner (HUD) shape dùng chung */
+  .cut{clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+
+  /* ---------- nav ---------- */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:20px 0;gap:16px}
+  .brand{font-family:var(--font-mono);font-size:14px;letter-spacing:.02em;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:none}
+  .brand b{color:var(--accent);font-weight:500}
+  .nav-cta{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--ink);text-decoration:none;position:relative;background:#ffffff08;padding:11px 17px;transition:.2s;white-space:nowrap;--notch:10px}
+  .nav-cta:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(26px,4.5vw,54px);align-items:center;padding:50px 0 30px}
+  .eyebrow{font-family:var(--font-mono);font-size:13px;color:var(--accent);margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .eyebrow .caret{color:var(--accent-soft)}
+  .eyebrow .path{color:var(--faint)}
+  h1{
+    font-family:var(--font-display);
+    font-weight:700;
+    text-transform:uppercase;
+    font-size:clamp(42px,7.2vw,78px);
+    line-height:.95;
+    letter-spacing:.005em;
+    margin:0 0 18px;
+    text-wrap:balance;
+  }
+  h1 .grad{
+    background:linear-gradient(104deg,#ffffff 6%,var(--accent-soft) 48%,var(--accent) 92%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 42px color-mix(in srgb,var(--accent) 28%,transparent);
+  }
+  .role{font-family:var(--font-mono);font-size:clamp(13px,2vw,16px);color:var(--muted);margin:0 0 24px}
+  .role b{color:var(--ink);font-weight:500}
+  .lead{font-size:clamp(15.5px,2.2vw,18px);color:var(--muted);max-width:56ch;margin:0 0 32px}
+  .lead strong{color:var(--ink);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:.04em;text-decoration:none;padding:15px 26px;display:inline-flex;align-items:center;gap:10px;transition:.2s;position:relative;overflow:hidden;--notch:12px;
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .btn.primary{background:var(--accent);color:#07230a}
+  .btn.primary:hover{transform:translateY(-2px);filter:drop-shadow(0 12px 26px color-mix(in srgb,var(--accent) 50%,transparent))}
+  .btn.ghost{background:#ffffff0a;color:var(--ink)}
+  .btn.ghost:hover{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .btn svg{width:18px;height:18px;flex:none}
+
+  /* hero art (ảnh esports thật) */
+  .hero-art{position:relative}
+  .art-frame{position:relative;--notch:22px;overflow:hidden;background:var(--bg-raised);
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .art-frame img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;filter:saturate(1.08) contrast(1.03)}
+  .art-frame .shade{position:absolute;inset:0;background:linear-gradient(130deg,transparent 30%,color-mix(in srgb,var(--accent) 16%,transparent)),linear-gradient(0deg,#070a0fcc,transparent 46%)}
+  .art-scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0006 3px 4px);opacity:.22;mix-blend-mode:overlay}
+  .art-chip{position:absolute;left:16px;bottom:16px;z-index:3;display:inline-flex;align-items:center;gap:9px;font-family:var(--font-mono);font-size:12px;letter-spacing:.03em;color:var(--ink);background:#070a0fcc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line-2);padding:8px 13px;--notch:8px;
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .art-chip .live{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .br{position:absolute;width:26px;height:26px;z-index:3;pointer-events:none}
+  .br.tr{top:-3px;right:-3px;border-top:2px solid var(--accent);border-right:2px solid var(--accent)}
+  .br.bl{bottom:-3px;left:-3px;border-bottom:2px solid var(--accent);border-left:2px solid var(--accent)}
+
+  /* ---------- ticker ---------- */
+  .ticker{margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 7%,transparent),transparent);
+    -webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .ticker-track{display:inline-flex;white-space:nowrap;will-change:transform;animation:tick 28s linear infinite}
+  .ticker-track span{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:15px;color:var(--muted);padding:12px 0;display:inline-flex;align-items:center}
+  .ticker-track span i{font-style:normal;padding:0 22px}
+  .ticker-track span::after{content:"◆";color:var(--accent);font-size:9px}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 10px}
+  .stat{position:relative;background:linear-gradient(180deg,#ffffff09,#ffffff02);padding:18px 16px;--notch:12px;
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .stat .n{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,4vw,34px);color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+  .stat .n i{color:var(--accent);font-style:normal}
+  .stat .l{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:9px}
+
+  /* ---------- section head ---------- */
+  section{padding:46px 0}
+  .sec-head{position:relative;margin:0 0 30px}
+  .sec-head[data-n]::before{content:attr(data-n);position:absolute;right:0;top:-26px;font-family:var(--font-display);font-weight:700;font-size:clamp(70px,13vw,140px);line-height:.8;color:color-mix(in srgb,var(--accent) 9%,transparent);z-index:-1;pointer-events:none;letter-spacing:-.02em}
+  .sec-tag{font-family:var(--font-mono);font-size:12px;letter-spacing:.04em;color:#07230a;background:var(--accent);display:inline-block;padding:5px 12px 5px 14px;margin:0 0 14px;transform:skewX(-12deg)}
+  .sec-tag span{display:inline-block;transform:skewX(12deg)}
+  .sec-head h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,4.8vw,44px);margin:0;letter-spacing:.01em;text-wrap:balance;line-height:1.02}
+  .sec-head p{color:var(--muted);max-width:62ch;margin:12px 0 0;font-size:15.5px}
+
+  /* ---------- bots grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff09,#ffffff02);border-radius:var(--r);padding:20px 19px;transition:.22s;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cat,var(--accent));opacity:.7;transition:.22s}
+  .card::after{content:"";position:absolute;top:9px;right:9px;width:13px;height:13px;border-top:2px solid var(--cat,var(--accent));border-right:2px solid var(--cat,var(--accent));opacity:.4;transition:.22s}
+  .card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cat,var(--accent)) 45%,var(--line));box-shadow:0 18px 40px -22px #000,0 0 0 1px color-mix(in srgb,var(--cat,var(--accent)) 22%,transparent)}
+  .card:hover::before{opacity:1;box-shadow:0 0 16px var(--cat,var(--accent))}
+  .card:hover::after{opacity:1}
+  .card-top{display:flex;align-items:center;gap:13px;margin-bottom:13px}
+  .mono-tile{width:46px;height:46px;flex:none;display:grid;place-items:center;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.02em;color:var(--cat,var(--accent));background:color-mix(in srgb,var(--cat,var(--accent)) 15%,transparent);border:1px solid color-mix(in srgb,var(--cat,var(--accent)) 38%,transparent);--notch:9px;
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .card h3{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.015em;font-size:18px;margin:0;line-height:1.1}
+  .chip{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--cat,var(--accent));margin-top:4px;display:inline-block}
+  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+
+  /* ---------- approach ---------- */
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .feat .f{border-top:2px solid var(--line-2);padding-top:18px;position:relative}
+  .feat .f::before{content:"";position:absolute;top:-2px;left:0;width:34px;height:2px;background:var(--accent)}
+  .feat .f .k{font-family:var(--font-mono);font-size:12px;color:var(--accent);margin-bottom:10px}
+  .feat .f h4{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.015em;font-size:18px;margin:0 0 7px}
+  .feat .f p{margin:0;color:var(--muted);font-size:14.5px}
+
+  /* ---------- contact ---------- */
+  .contact{position:relative;overflow:hidden;padding:clamp(28px,5vw,50px);text-align:center;--notch:24px;
+    background:var(--bg-raised);
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .contact .cta-bg{position:absolute;inset:0;z-index:0;background:url(images/art/cta-gaming.jpg) center/cover;opacity:.16;filter:saturate(1.1)}
+  .contact .cta-tint{position:absolute;inset:0;z-index:0;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 55%),radial-gradient(120% 140% at 100% 100%,color-mix(in srgb,var(--glow-3) 14%,transparent),transparent 55%)}
+  .contact>*{position:relative;z-index:1}
+  .contact h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(28px,5vw,46px);margin:0 0 14px;letter-spacing:.01em;text-wrap:balance;line-height:1.02}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 28px;font-size:16px}
+  .invite{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line-2);background:#070a0fcc;overflow:hidden;max-width:100%;flex-wrap:wrap;justify-content:center;--notch:10px;
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .invite .link{font-family:var(--font-mono);font-size:14.5px;color:var(--ink);padding:14px 18px;white-space:nowrap}
+  .invite .link b{color:var(--accent);font-weight:500}
+  .invite button{font-family:var(--font-mono);font-size:13px;cursor:pointer;border:none;border-left:1px solid var(--line-2);background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent-soft);padding:14px 18px;transition:.18s}
+  .invite button:hover{background:color-mix(in srgb,var(--accent) 28%,transparent);color:#fff}
+  .handle{font-family:var(--font-mono);font-size:13.5px;color:var(--muted);margin-top:22px}
+  .handle b{color:var(--ink);font-weight:500}
+  .contact .btn{margin-top:28px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:28px 0 50px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;justify-content:space-between}
+  footer .fb{font-family:var(--font-mono);font-size:12.5px;color:var(--faint)}
+  footer .fb b{color:var(--accent)}
+  footer .fb a{color:var(--faint);text-decoration:underline;text-underline-offset:2px}
+  footer .star{color:var(--gold)}
+
+  /* ---------- services ---------- */
+  .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+  .svc-card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff0b,#ffffff02);padding:26px 24px;transition:.22s;overflow:hidden;--notch:16px;
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .svc-card::after{content:"";position:absolute;top:11px;right:11px;width:14px;height:14px;border-top:2px solid var(--cat);border-right:2px solid var(--cat);opacity:.45;transition:.22s}
+  .svc-card:hover{transform:translateY(-4px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+  .svc-card:hover::after{opacity:1}
+  .svc-ico{width:52px;height:52px;display:grid;place-items:center;color:var(--cat);background:color-mix(in srgb,var(--cat) 15%,transparent);border:1px solid color-mix(in srgb,var(--cat) 38%,transparent);margin-bottom:16px;--notch:11px;
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .svc-ico svg{width:26px;height:26px}
+  .svc-card h3{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.015em;font-size:21px;margin:0 0 10px}
+  .svc-card p{margin:0 0 14px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .svc-tags{font-family:var(--font-mono);font-size:12px;color:var(--faint)}
+  /* shop sắp mở + bảng giá Discord */
+  .svc-card.soon{grid-column:1/-1;border-color:color-mix(in srgb,var(--gold) 42%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 12%,#ffffff06),#ffffff02)}
+  .svc-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:12px}
+  .svc-card.soon h3{margin:0}
+  .svc-card.soon strong{color:var(--ink);font-weight:600}
+  .soon-badge{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#1a1403;background:var(--gold);padding:5px 11px;display:inline-flex;align-items:center;gap:7px;--notch:7px;
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .soon-badge .d{width:7px;height:7px;border-radius:50%;background:#1a1403;animation:pulse 1.8s ease-in-out infinite}
+  .svc-price{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:13.5px;color:var(--accent);text-decoration:none;transition:color .18s}
+  .svc-price:hover{color:var(--accent-soft)}
+
+  /* ---------- load motion ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .anim{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.14s}.d3{animation-delay:.23s}
+  .d4{animation-delay:.32s}.d5{animation-delay:.41s}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:28px;padding:34px 0 16px}
+    .art-frame img{aspect-ratio:16/10}
+  }
+  @media (max-width:640px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .cta-row .btn{flex:1 1 auto;justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .anim{animation:none}
+    .ticker-track{animation:none}
+    .art-chip .live{animation:none}
+    .btn.primary:hover,.card:hover,.svc-card:hover{transform:none}
+    .snd.on .eq i{animation:none!important;height:9px}
+  }
+
+  /* ---------- sound toggle ---------- */
+  .snd{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:9px;
+    font-family:var(--font-mono);font-size:12.5px;letter-spacing:.02em;color:var(--muted);
+    background:color-mix(in srgb,var(--bg-raised) 86%,transparent);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);
+    border:1px solid var(--line-2);border-radius:999px;padding:9px 15px 9px 13px;cursor:pointer;
+    transition:color .2s,border-color .2s,box-shadow .2s,transform .2s;box-shadow:0 12px 30px -16px #000}
+  .snd:hover{color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent),0 12px 30px -16px #000;transform:translateY(-1px)}
+  .snd .eq{display:inline-flex;align-items:flex-end;gap:2px;height:14px;width:17px}
+  .snd .eq i{width:3px;height:6px;background:currentColor;border-radius:2px}
+  .snd .eq i:nth-child(2){height:12px}.snd .eq i:nth-child(3){height:7px}.snd .eq i:nth-child(4){height:10px}
+  .snd.on{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line-2));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent),0 12px 30px -16px #000}
+  .snd.on .eq i{animation:eqb .9s ease-in-out infinite}
+  .snd.on .eq i:nth-child(2){animation-delay:.16s}.snd.on .eq i:nth-child(3){animation-delay:.32s}.snd.on .eq i:nth-child(4){animation-delay:.48s}
+  @keyframes eqb{0%,100%{height:5px}50%{height:14px}}
+  @media (max-width:640px){ .snd .snd-txt{display:none} .snd{padding:11px;right:14px;bottom:14px} }
+
+  /* ---------- themes (chọn tay; base = esports green) ---------- */
+  html[data-theme="nebula"]{--accent:#ff4d9d;--accent-soft:#ff9ecb;--glow-1:#ff4d9d;--glow-2:#6a4dff;--glow-3:#4fe3d1;--sec-community:#4fe3d1}
+  html[data-theme="cyber"]{--accent:#35c9ff;--accent-soft:#9fe9ff;--glow-1:#35c9ff;--glow-2:#4d7bff;--glow-3:#2fd6c3}
+  html[data-theme="mint"]{--accent:#4fe39b;--accent-soft:#aef7d2;--glow-1:#4fe39b;--glow-2:#36b98a;--glow-3:#8fd659}
+  html[data-theme="sunset"]{--accent:#ff9d54;--accent-soft:#ffd27a;--glow-1:#ff7a4d;--glow-2:#ff4d9d;--glow-3:#ffd27a}
+  html[data-theme="amethyst"]{--accent:#b76dff;--accent-soft:#ddc7ff;--glow-1:#b76dff;--glow-2:#7b4dff;--glow-3:#ff6ad5}
+  html[data-theme="ruby"]{--accent:#ff3b63;--accent-soft:#ffa3b5;--glow-1:#ff3b63;--glow-2:#ff6a4d;--glow-3:#b76dff}
+  html[data-theme="gold"]{--accent:#f7b733;--accent-soft:#ffe3a0;--glow-1:#f7b733;--glow-2:#ff9d54;--glow-3:#ffd27a}
+  html[data-theme="crimson"]{--accent:#ff2e4d;--accent-soft:#ff8a9c;--glow-1:#ff2e4d;--glow-2:#b11226;--glow-3:#ff6a4d}
+
+  /* ---------- video background ---------- */
+  .bgvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;pointer-events:none}
+  .bg-dim{position:fixed;inset:0;background:linear-gradient(180deg,#070a0fc2,#070a0fde);opacity:0;transition:opacity .9s ease;pointer-events:none}
+  html.vbg .bgvid,html.vbg .bg-dim{opacity:1}
+  html.vbg #stars{opacity:0;transition:opacity .6s ease}
+
+  /* ---------- skin panel (theme + background) ---------- */
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .skin{position:relative}
+  .skin-btn{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:13px;color:var(--muted);border:1px solid var(--line-2);background:#ffffff08;padding:8px 13px;border-radius:999px;cursor:pointer;transition:color .2s,border-color .2s,box-shadow .2s}
+  .skin-btn:hover,.skin-btn[aria-expanded="true"]{color:var(--ink);border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 16%,transparent)}
+  .skin-btn svg{width:15px;height:15px;flex:none}
+  .skin-panel{position:absolute;right:0;top:calc(100% + 10px);z-index:70;width:264px;padding:16px;border:1px solid var(--line-2);border-radius:16px;background:color-mix(in srgb,var(--bg-raised) 95%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 26px 64px -26px #000;animation:spop .18s ease both}
+  .skin-panel[hidden]{display:none}
+  @keyframes spop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .sp-row+.sp-row{margin-top:16px}
+  .sp-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+  .themes{display:flex;flex-wrap:wrap;gap:10px}
+  .th{width:22px;height:22px;border-radius:50%;background:var(--d);border:2px solid transparent;cursor:pointer;padding:0;transition:transform .18s,box-shadow .18s,border-color .18s}
+  .th:hover{transform:scale(1.15)}
+  .th.sel{border-color:var(--ink);box-shadow:0 0 10px var(--d)}
+  .bgs{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .bgopt{position:relative;height:54px;border-radius:10px;border:2px solid var(--line-2);overflow:hidden;cursor:pointer;padding:0;background:radial-gradient(circle at 30% 30%,#141b28,#070a0f);display:flex;align-items:center;justify-content:center;transition:border-color .18s,box-shadow .18s}
+  .bgopt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.82}
+  .bgopt span{position:relative;z-index:1;font-family:var(--font-mono);font-size:11px;color:#fff;text-shadow:0 1px 3px #000;background:#00000055;padding:2px 8px;border-radius:999px}
+  .bgopt[data-bg="stars"] span{background:none}
+  .bgopt:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line-2))}
+  .bgopt.sel{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
+  @media (max-width:860px){ .skin-btn span{display:none} .skin-btn{padding:9px} .skin-panel{width:240px} }
+
+  /* ---------- scroll reveal ---------- */
+  html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  html.js .reveal.in{opacity:1;transform:none}
+  html.js .reveal.stagger{opacity:1;transform:none}
+  html.js .reveal.stagger>*{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+  html.js .reveal.stagger.in>*{opacity:1;transform:none}
+  html.js .reveal.stagger.in>*:nth-child(1){transition-delay:.03s}
+  html.js .reveal.stagger.in>*:nth-child(2){transition-delay:.09s}
+  html.js .reveal.stagger.in>*:nth-child(3){transition-delay:.15s}
+  html.js .reveal.stagger.in>*:nth-child(4){transition-delay:.21s}
+  html.js .reveal.stagger.in>*:nth-child(5){transition-delay:.27s}
+  html.js .reveal.stagger.in>*:nth-child(6){transition-delay:.33s}
+  html.js .reveal.stagger.in>*:nth-child(7){transition-delay:.39s}
+  html.js .reveal.stagger.in>*:nth-child(8){transition-delay:.45s}
+  html.js .reveal.stagger.in>*:nth-child(9){transition-delay:.51s}
+  html.js .reveal.stagger.in>*:nth-child(n+10){transition-delay:.57s}
+
+  /* ---------- click effects ---------- */
+  .ripple{position:absolute;border-radius:50%;background:#ffffff4d;pointer-events:none;transform:translate(-50%,-50%) scale(0);animation:rip .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+  .spark{position:fixed;top:0;left:0;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:80;transform:translate(-50%,-50%);will-change:transform,opacity;animation:spk .64s ease-out forwards}
+  @keyframes spk{0%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) scale(.2)}}
+  @media (prefers-reduced-motion:reduce){
+    html.js .reveal,html.js .reveal.stagger>*{opacity:1!important;transform:none!important;transition:none!important}
+    .spark,.ripple{display:none}
+  }
+
+  /* ---------- smooth scroll ---------- */
+  html{scroll-behavior:smooth}
+
+  /* ---------- nav links (tabs) ---------- */
+  .nav-links{display:flex;align-items:center;gap:22px;font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:13.5px}
+  .nav-links a{color:var(--muted);text-decoration:none;transition:color .18s;position:relative;white-space:nowrap}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--accent);transition:right .24s cubic-bezier(.2,.7,.2,1)}
+  .nav-links a:hover::after{right:0}
+  @media (max-width:860px){ .nav-links{display:none} }
+
+  /* ---------- gallery ---------- */
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .gal-item{position:relative;border:1px solid var(--line);overflow:hidden;background:var(--bg-raised);aspect-ratio:4/3;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;animation:rise .5s cubic-bezier(.2,.7,.2,1) both;--notch:12px;
+    clip-path:polygon(var(--notch) 0,100% 0,100% calc(100% - var(--notch)),calc(100% - var(--notch)) 100%,0 100%,0 var(--notch))}
+  .gal-item:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 48%,var(--line));filter:drop-shadow(0 16px 30px rgba(0,0,0,.5))}
+  .gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .gal-item:hover img{transform:scale(1.07)}
+  .gal-cap{position:absolute;left:0;right:0;bottom:0;padding:26px 13px 11px;font-family:var(--font-mono);font-size:12.5px;color:#fff;background:linear-gradient(0deg,#000b,transparent);opacity:0;transform:translateY(6px);transition:opacity .22s,transform .22s;text-transform:capitalize}
+  .gal-item:hover .gal-cap{opacity:1;transform:none}
+  .gal-load{grid-column:1/-1;text-align:center;color:var(--faint);font-family:var(--font-mono);font-size:13px;padding:34px}
+  .gal-msg{grid-column:1/-1;border:1px dashed var(--line-2);border-radius:16px;padding:40px 26px;text-align:center;color:var(--muted);font-size:15px;line-height:1.8}
+  .gal-msg b{color:var(--ink);font-weight:600}
+  .gal-msg code{font-family:var(--font-mono);font-size:13px;color:var(--accent-soft);background:#ffffff0f;padding:3px 8px;border-radius:6px}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed;inset:0;z-index:100;background:#060510ee;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:34px}
+  .lb.open{display:flex;animation:lbin .25s ease both}
+  @keyframes lbin{from{opacity:0}to{opacity:1}}
+  .lb img{max-width:92vw;max-height:84vh;border-radius:12px;box-shadow:0 34px 90px -22px #000;border:1px solid var(--line-2)}
+  .lb-cap{position:absolute;bottom:24px;left:0;right:0;text-align:center;font-family:var(--font-mono);font-size:13px;color:var(--muted);text-transform:capitalize}
+  .lb-x{position:absolute;top:18px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:#ffffff0f;color:var(--ink);font-size:19px;cursor:pointer;transition:border-color .18s,background .18s;display:grid;place-items:center}
+  .lb-x:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+  @media (prefers-reduced-motion:reduce){ .gal-item{animation:none} .gal-item:hover,.gal-item:hover img{transform:none} .lb.open{animation:none} }
+</style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <video id="bgvid" class="bgvid" muted loop playsinline preload="none"></video>
+    <div class="bg-dim"></div>
+    <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
+  </div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand"><span class="dot"></span><span>Trisr<b>/</b>genshin-store</span></div>
+      <div class="nav-links">
+        <a href="#cay-acc">Cày acc</a>
+        <a href="#ban-acc">Bán acc</a>
+        <a href="#khac">Dịch vụ khác</a>
+        <a href="#lien-he">Liên hệ</a>
+      </div>
+      <div class="nav-right">
+        <div class="skin">
+          <button class="skin-btn" id="skinBtn" type="button" aria-expanded="false" aria-controls="skinPanel" title="Đổi giao diện">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 1 0 0 20c.6 0 1-.5 1-1 0-.3-.1-.5-.3-.7-.2-.3-.3-.5-.3-.8 0-.6.4-1 1-1h1.3a4 4 0 0 0 4-4c0-4.4-3.9-7.5-7.7-7.5Z"/></svg>
+            <span>Giao diện</span>
+          </button>
+          <div class="skin-panel" id="skinPanel" hidden>
+            <div class="sp-row">
+              <div class="sp-label">Màu chủ đạo</div>
+              <div class="themes" role="group" aria-label="Đổi màu giao diện">
+                <button class="th" type="button" data-theme="esports" style="--d:#b6ff2e" title="Esports" aria-label="Theme Esports"></button>
+                <button class="th" type="button" data-theme="nebula" style="--d:#ff4d9d" title="Nebula" aria-label="Theme Nebula"></button>
+                <button class="th" type="button" data-theme="cyber" style="--d:#35c9ff" title="Cyber" aria-label="Theme Cyber"></button>
+                <button class="th" type="button" data-theme="mint" style="--d:#4fe39b" title="Mint" aria-label="Theme Mint"></button>
+                <button class="th" type="button" data-theme="sunset" style="--d:#ff9d54" title="Sunset" aria-label="Theme Sunset"></button>
+                <button class="th" type="button" data-theme="amethyst" style="--d:#b76dff" title="Amethyst" aria-label="Theme Amethyst"></button>
+                <button class="th" type="button" data-theme="ruby" style="--d:#ff3b63" title="Ruby" aria-label="Theme Ruby"></button>
+                <button class="th" type="button" data-theme="gold" style="--d:#f7b733" title="Gold" aria-label="Theme Gold"></button>
+                <button class="th" type="button" data-theme="crimson" style="--d:#ff2e4d" title="Crimson" aria-label="Theme Crimson"></button>
+              </div>
+            </div>
+            <div class="sp-row">
+              <div class="sp-label">Nền động</div>
+              <div class="bgs" role="group" aria-label="Đổi nền">
+                <button class="bgopt" type="button" data-bg="stars" title="Sao (nhẹ nhất)"><span>✦ Sao</span></button>
+                <button class="bgopt" type="button" data-bg="vortex" title="Cosmic Vortex"><img src="bg/vortex.jpg" alt=""><span>Vortex</span></button>
+                <button class="bgopt" type="button" data-bg="blackhole" title="Black Hole"><img src="bg/blackhole.jpg" alt=""><span>Black Hole</span></button>
+                <button class="bgopt" type="button" data-bg="flowers" title="Sea of Flowers"><img src="bg/flowers.jpg" alt=""><span>Flowers</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="nav-cta cut" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">tham gia server ↗</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow anim d1"><span class="caret">&gt;</span> genshin service <span class="path">~/trisr-store</span></p>
+        <h1 class="anim d2">Cày acc &amp; bán acc <span class="grad">Genshin</span> uy tín</h1>
+        <p class="role anim d2"><b>DEV_Trisr</b> · Genshin Impact · cày acc &amp; shop acc · bàn giao an toàn</p>
+        <p class="lead anim d3">Chuyên <strong>cày acc Genshin</strong> (reroll, cày AR, nguyên thạch, event, Vực Sâu) và <strong>bán acc Genshin</strong> reroll &amp; build sẵn. Giá tốt, uy tín, bàn giao an toàn — <strong>acc đang bán &amp; bảng giá</strong> xem đầy đủ trong Discord.</p>
+        <div class="cta-row anim d4">
+          <a class="btn primary" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A17 17 0 0 0 15 4l-.2.4a12 12 0 0 1 3.7 1.2 12.6 12.6 0 0 0-11-.0A12 12 0 0 1 11.2 4.4L11 4A17 17 0 0 0 6.7 5.3 18 18 0 0 0 3.5 17.6 17 17 0 0 0 8.7 20l.6-.9a11 11 0 0 1-1.8-.9l.4-.3a9 9 0 0 0 8.2 0l.4.3a11 11 0 0 1-1.8.9l.6.9a17 17 0 0 0 5.2-2.4 18 18 0 0 0-3.2-12.3ZM9.5 15.2c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7Zm5 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7 1.5.8 1.5 1.7-.7 1.7-1.5 1.7Z"/></svg>
+            Xem acc &amp; bảng giá
+          </a>
+          <a class="btn ghost" href="#cay-acc">Dịch vụ cày acc</a>
+        </div>
+      </div>
+      <div class="hero-art anim d4">
+        <div class="art-frame">
+          <img src="images/art/hero-esports.jpg" alt="Genshin Impact" loading="eager">
+          <span class="shade"></span>
+          <span class="art-scan"></span>
+          <div class="art-chip"><span class="live"></span> GENSHIN · UY TÍN · BÀN GIAO AN TOÀN</div>
+        </div>
+        <span class="br tr"></span><span class="br bl"></span>
+      </div>
+    </header>
+
+    <div class="ticker anim d5" aria-hidden="true">
+      <div class="ticker-track">
+        <span><i>Genshin Impact</i></span><span><i>Cày Acc</i></span><span><i>Bán Acc</i></span><span><i>Reroll</i></span><span><i>Acc Build Sẵn</i></span><span><i>Cày AR</i></span><span><i>Nguyên Thạch</i></span><span><i>Vực Sâu</i></span><span><i>Uy Tín</i></span><span><i>Bàn Giao An Toàn</i></span><span><i>Bảo Hành</i></span><span><i>Genshin Impact</i></span><span><i>Cày Acc</i></span><span><i>Bán Acc</i></span><span><i>Reroll</i></span><span><i>Acc Build Sẵn</i></span><span><i>Cày AR</i></span><span><i>Nguyên Thạch</i></span><span><i>Vực Sâu</i></span><span><i>Uy Tín</i></span><span><i>Bàn Giao An Toàn</i></span><span><i>Bảo Hành</i></span>
+      </div>
+    </div>
+
+    <div class="stats anim d5">
+      <div class="stat"><div class="n">GS</div><div class="l">chuyên acc Genshin</div></div>
+      <div class="stat"><div class="n"><i>UY TÍN</i></div><div class="l">bàn giao an toàn</div></div>
+      <div class="stat"><div class="n">24/7</div><div class="l">chốt đơn Discord</div></div>
+      <div class="stat"><div class="n"><i>BẢO HÀNH</i></div><div class="l">hỗ trợ sau mua</div></div>
+    </div>
+
+    <section id="cay-acc">
+      <div class="sec-head reveal" data-n="01">
+        <span class="sec-tag"><span>cày acc // boosting</span></span>
+        <h2>Nhận cày acc Genshin</h2>
+        <p>Bận không có thời gian cày? Để mình lo. Nhận cày theo yêu cầu — uy tín, báo giá trước, bàn giao đúng hẹn. Bảng giá chi tiết trong Discord.</p>
+      </div>
+      <div class="grid reveal stagger">
+        <article class="card" style="--cat:var(--sec-security)">
+          <div class="card-top"><div class="mono-tile">RR</div><div><h3>Reroll acc</h3><span class="chip">reroll</span></div></div>
+          <p>Tạo acc mới &amp; roll tới khi ra nhân vật / vũ khí 5★ theo yêu cầu, giao acc còn trắng thông tin (tự đổi mail &amp; mật khẩu).</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-manage)">
+          <div class="card-top"><div class="mono-tile">AR</div><div><h3>Cày AR / Level</h3><span class="chip">lên cấp</span></div></div>
+          <p>Lên Phiêu Lưu Cấp (AR), cày level nhân vật, mở bản đồ &amp; điểm dịch chuyển — acc lên nhanh để chơi nội dung cuối.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-community)">
+          <div class="card-top"><div class="mono-tile">NT</div><div><h3>Nguyên thạch &amp; nhiệm vụ</h3><span class="chip">farm</span></div></div>
+          <p>Cày nguyên thạch, rương, thành tựu, nhiệm vụ thế giới / truyện — gom tài nguyên để roll banner.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-utility)">
+          <div class="card-top"><div class="mono-tile">EV</div><div><h3>Chạy event</h3><span class="chip">sự kiện</span></div></div>
+          <p>Cày điểm &amp; phần thưởng sự kiện đúng hạn, không bỏ lỡ quà limited mỗi phiên bản.</p>
+        </article>
+        <article class="card" style="--cat:var(--accent)">
+          <div class="card-top"><div class="mono-tile">VS</div><div><h3>Vực Sâu &amp; Ảo Cảnh</h3><span class="chip">end-game</span></div></div>
+          <p>Clear Vực Sâu (Spiral Abyss) 36★ &amp; Ảo Cảnh Di Họa để nhận trọn nguyên thạch mỗi kỳ.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-security)">
+          <div class="card-top"><div class="mono-tile">TN</div><div><h3>Cày tài nguyên</h3><span class="chip">nâng cấp</span></div></div>
+          <p>Farm nguyên liệu nâng nhân vật / vũ khí, đá tiến hoá, mora, sách đột phá — để nhân vật bạn max nhanh.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-community)">
+          <div class="card-top"><div class="mono-tile">DL</div><div><h3>Daily / điểm danh</h3><span class="chip">mỗi ngày</span></div></div>
+          <p>Cày nhiệm vụ ngày/tuần, điểm danh HoYoLAB đều đặn — giữ acc luôn hoạt động, không trôi quà.</p>
+        </article>
+        <article class="card" style="--cat:var(--sec-utility);border-style:dashed;display:flex;align-items:center;justify-content:center;text-align:center">
+          <div><div class="mono-tile" style="margin:0 auto 12px">+</div><h3 style="margin-bottom:6px">Yêu cầu khác</h3><p>Cần cày gì khác? Cứ nói, mình nhận.</p></div>
+        </article>
+      </div>
+      <div class="cta-row reveal" style="margin-top:22px;justify-content:center">
+        <a class="btn primary" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Xem bảng giá cày acc trong Discord →</a>
+      </div>
+    </section>
+
+    <section id="ban-acc">
+      <div class="sec-head reveal" data-n="02">
+        <span class="sec-tag"><span>bán acc // shop</span></span>
+        <h2>Shop bán acc Genshin</h2>
+        <p>Acc <strong style="color:var(--ink)">reroll trắng thông tin</strong> &amp; acc <strong style="color:var(--ink)">build sẵn</strong> nhiều nhân vật — nhiều mức giá, bàn giao an toàn qua ticket, bảo hành đổi acc. Acc đang bán &amp; bảng giá cập nhật liên tục trong Discord.</p>
+      </div>
+      <div class="svc reveal stagger">
+        <article class="svc-card" style="--cat:var(--accent)">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg></div>
+          <h3>Acc reroll</h3>
+          <p>Acc mới tinh, có sẵn nhân vật / vũ khí 5★ bạn muốn, còn trắng thông tin — tự đổi mail &amp; mật khẩu, toàn quyền sở hữu.</p>
+          <a class="svc-price" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Xem acc &amp; giá trong Discord →</a>
+        </article>
+        <article class="svc-card" style="--cat:var(--aqua)">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9 12 2"/></svg></div>
+          <h3>Acc build sẵn</h3>
+          <p>Acc AR cao, nhiều nhân vật đã build, thánh di vật ngon, còn nguyên thạch — vào chơi nội dung cuối được luôn.</p>
+          <a class="svc-price" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Xem acc &amp; giá trong Discord →</a>
+        </article>
+        <article class="svc-card" style="--cat:var(--sec-manage)">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1.3"/></svg></div>
+          <h3>Acc theo yêu cầu</h3>
+          <p>Muốn acc có nhân vật / vũ khí cụ thể theo banner? Đặt trước, mình kiếm hoặc cày đúng ý rồi bàn giao.</p>
+          <a class="svc-price" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Đặt acc trong Discord →</a>
+        </article>
+      </div>
+      <article class="svc-card soon" style="--cat:var(--gold);margin-top:16px">
+        <div class="svc-head">
+          <h3>🛒 Xem toàn bộ acc đang bán</h3>
+          <span class="soon-badge"><span class="d"></span>Đang bán</span>
+        </div>
+        <p>Acc thật + bảng giá cập nhật liên tục trong Discord. Vào xem ảnh acc, hỏi giá, chốt đơn qua ticket — <strong>bàn giao an toàn, có bảo hành đổi acc</strong>.</p>
+        <a class="btn primary" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener" style="margin-top:4px">Xem acc &amp; bảng giá trong Discord →</a>
+      </article>
+    </section>
+
+    <section id="khac">
+      <div class="sec-head reveal" data-n="03">
+        <span class="sec-tag"><span>dịch vụ khác // more</span></span>
+        <h2>Dịch vụ khác</h2>
+        <p>Ngoài Genshin, mình vẫn nhận mấy việc này — cần thì cứ inbox, báo giá trước nhé.</p>
+      </div>
+      <div class="svc reveal stagger">
+        <article class="svc-card" style="--cat:var(--aqua)">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <h3>Cày thuê HSR &amp; HoYo</h3>
+          <p>Honkai: Star Rail &amp; game HoYo khác — điểm danh, nhiệm vụ ngày/tuần, cày tài nguyên, lên level, chạy event, Hồi Ức Hỗn Độn. Uy tín, báo giá trước.</p>
+          <span class="svc-tags">HSR · HoYo · uy tín · theo yêu cầu</span>
+        </article>
+        <article class="svc-card" style="--cat:var(--accent)">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+          <h3>Nhận làm bot Discord</h3>
+          <p>Build bot theo yêu cầu cho server của bạn: quản lý, bảo mật, shop, tiện ích game... Tự host, tiếng Việt, bấm nút là dùng.</p>
+          <span class="svc-tags">theo yêu cầu · tự host · tiếng Việt</span>
+        </article>
+        <article class="svc-card" style="--cat:#8fd659">
+          <div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="M3 7v10l9 5 9-5V7"/><path d="M12 12v10"/></svg></div>
+          <h3>Pack Minecraft</h3>
+          <p>Nhận làm pack Minecraft theo ý bạn: resource / texture pack, add-on... thiết kế riêng cho server hay cá nhân. Báo giá trước khi làm.</p>
+          <span class="svc-tags">resource · texture · add-on · theo yêu cầu</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="thu-vien">
+      <div class="sec-head reveal" data-n="04">
+        <span class="sec-tag"><span>feedback // uy tín</span></span>
+        <h2>Feedback &amp; acc đã giao</h2>
+        <p>Hình acc đã bán, feedback khách &amp; giao dịch uy tín. Bấm vào ảnh để xem lớn — mình cập nhật liên tục.</p>
+      </div>
+      <div class="gal" id="gal">
+        <div class="gal-load">Đang tải…</div>
+      </div>
+    </section>
+
+    <section id="cach-lam">
+      <div class="sec-head reveal" data-n="04">
+        <span class="sec-tag"><span>vì sao chọn mình // trust</span></span>
+        <h2>Mua &amp; cày acc yên tâm</h2>
+      </div>
+      <div class="feat reveal stagger">
+        <div class="f"><div class="k">01 · uy tín</div><h4>Bàn giao an toàn</h4><p>Giao dịch qua ticket Discord, acc reroll trắng thông tin — bạn tự đổi mail &amp; mật khẩu, toàn quyền sở hữu.</p></div>
+        <div class="f"><div class="k">02 · bảo hành</div><h4>Hỗ trợ sau mua</h4><p>Có bảo hành đổi acc theo cam kết, lỗi gì nhắn mình xử lý ngay — không bỏ rơi khách.</p></div>
+        <div class="f"><div class="k">03 · giá tốt</div><h4>Bảng giá rõ ràng</h4><p>Giá niêm yết trong Discord, báo giá trước khi làm — không phát sinh lắt nhắt.</p></div>
+        <div class="f"><div class="k">04 · nhanh gọn</div><h4>Chốt đơn 24/7</h4><p>Online thường xuyên, phản hồi nhanh, cày &amp; giao acc đúng hẹn.</p></div>
+      </div>
+    </section>
+
+    <section id="lien-he">
+      <div class="contact reveal">
+        <div class="cta-bg" aria-hidden="true"></div>
+        <div class="cta-tint" aria-hidden="true"></div>
+        <h2>Vào Discord xem acc &amp; chốt đơn! 🎮</h2>
+        <p>Tất cả <b style="color:var(--ink)">acc đang bán</b>, <b style="color:var(--ink)">bảng giá cày acc</b> &amp; <b style="color:var(--ink)">bảng giá acc</b> đều có trong Discord. Vào xem acc thật, hỏi giá, chốt đơn hoặc đặt cày acc Genshin — inbox <b style="color:var(--ink)">DEV_Trisr</b> nhé!</p>
+        <div class="invite">
+          <span class="link">🔗 discord.gg/<b>JUeDUaZTF</b></span>
+          <button id="copy" type="button">Copy link</button>
+        </div>
+        <div class="handle">DM: <b>DEV_Trisr</b> &nbsp;·&nbsp; cày acc Genshin · bán acc Genshin · cày thuê HSR · làm bot · pack MC</div>
+        <a class="btn primary" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Vào Discord xem acc →</a>
+      </div>
+    </section>
+
+    <footer class="reveal">
+      <div class="fb">Trisr<b>/</b>genshin-store · acc Genshin uy tín <span class="star">★</span></div>
+      <div class="fb">© 2026 · dev in tri · ảnh game: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></div>
+    </footer>
+  </div>
+
+  <button id="snd" class="snd" type="button" aria-pressed="false" title="Bật nhạc nền">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="snd-txt">nhạc nền</span>
+  </button>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+    <button class="lb-x" id="lbx" type="button" aria-label="Đóng">✕</button>
+    <img id="lbimg" src="" alt="">
+    <div class="lb-cap" id="lbcap"></div>
+  </div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cv = document.getElementById("stars");
+  if(cv){
+    var ctx = cv.getContext("2d"), stars = [], w=0, h=0, dpr=Math.min(window.devicePixelRatio||1,2);
+    function build(){
+      w = cv.width = Math.floor(innerWidth*dpr);
+      h = cv.height = Math.floor(innerHeight*dpr);
+      cv.style.width = innerWidth+"px"; cv.style.height = innerHeight+"px";
+      var n = Math.min(150, Math.floor(innerWidth*innerHeight/9000));
+      stars = [];
+      for(var i=0;i<n;i++){
+        stars.push({
+          x:Math.random()*w, y:Math.random()*h,
+          r:(Math.random()*1.3+0.3)*dpr,
+          a:Math.random()*0.6+0.2,
+          tw:Math.random()*0.02+0.004,
+          vy:(Math.random()*0.12+0.02)*dpr,
+          big:Math.random()<0.08
+        });
+      }
+    }
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      for(var i=0;i<stars.length;i++){
+        var s=stars[i];
+        s.a += s.tw * s.dir;
+        if(s.a>0.85){s.a=0.85;s.dir=-1} else if(s.a<0.15){s.a=0.15;s.dir=1}
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,6.283);
+        if(s.big){
+          ctx.fillStyle="rgba(216,255,122,"+s.a+")";
+          ctx.shadowColor="rgba(182,255,46,0.9)"; ctx.shadowBlur=8*dpr;
+        }else{
+          ctx.fillStyle="rgba(236,244,240,"+s.a+")"; ctx.shadowBlur=0;
+        }
+        ctx.fill();
+        if(!reduce){ s.y += s.vy; if(s.y>h+2){s.y=-2; s.x=Math.random()*w} }
+      }
+      ctx.shadowBlur=0;
+    }
+    function loop(){ if(!window.__vbgOn) draw(); requestAnimationFrame(loop); }
+    build();
+    stars.forEach(function(s){ s.dir = Math.random()<0.5?-1:1; });
+    if(reduce){ draw(); } else { loop(); }
+    var rt; addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(function(){ build(); stars.forEach(function(s){s.dir=Math.random()<0.5?-1:1;}); if(reduce) draw(); },200); });
+  }
+
+  var btn = document.getElementById("copy");
+  if(btn){
+    btn.addEventListener("click", function(){
+      var url = "https://discord.gg/JUeDUaZTF";
+      function ok(){ var t=btn.textContent; btn.textContent="Đã copy ✓"; setTimeout(function(){btn.textContent=t;},1600); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(ok).catch(function(){ ok(); });
+      } else { ok(); }
+    });
+  }
+})();
+
+/* ---------- theme switcher ---------- */
+(function(){
+  var THEMES=["esports","nebula","cyber","mint","sunset","amethyst","ruby","gold","crimson"];
+  var dots=document.querySelectorAll(".th");
+  if(!dots.length) return;
+  function apply(t,save){
+    if(THEMES.indexOf(t)<0) t="esports";
+    if(t==="esports") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme",t);
+    dots.forEach(function(d){ d.classList.toggle("sel", d.getAttribute("data-theme")===t); });
+    if(save){ try{ localStorage.setItem("theme",t); }catch(e){} }
+  }
+  dots.forEach(function(d){ d.addEventListener("click",function(){ apply(d.getAttribute("data-theme"),true); }); });
+  var saved=null; try{ saved = localStorage.getItem("theme"); }catch(e){}
+  if(saved===null) saved = window.__gachaTheme || "esports"; /* gacha: dùng màu đã random sẵn ở <head> */
+  apply(saved,false);
+})();
+
+/* ---------- scroll reveal ---------- */
+(function(){
+  var els=document.querySelectorAll(".reveal");
+  if(!els.length) return;
+  if(!("IntersectionObserver" in window)){ els.forEach(function(e){e.classList.add("in");}); return; }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+  },{threshold:0.12, rootMargin:"0px 0px -7% 0px"});
+  els.forEach(function(e){ io.observe(e); });
+})();
+
+/* ---------- click effects: ripple + spark burst ---------- */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce) return;
+  var COLORS=["var(--accent)","var(--aqua)","var(--gold)","#ffffff","var(--accent-soft)"];
+  document.querySelectorAll(".btn").forEach(function(btn){
+    btn.addEventListener("click",function(e){
+      var r=btn.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.1;
+      var s=document.createElement("span"); s.className="ripple";
+      s.style.width=s.style.height=d+"px";
+      s.style.left=(e.clientX-r.left)+"px"; s.style.top=(e.clientY-r.top)+"px";
+      btn.appendChild(s); setTimeout(function(){ s.remove(); },600);
+    });
+  });
+  document.addEventListener("click",function(e){
+    var n=7+Math.floor(Math.random()*3);
+    for(var i=0;i<n;i++){
+      var ang=Math.random()*6.283, dist=26+Math.random()*46, col=COLORS[i%COLORS.length];
+      var sp=document.createElement("span"); sp.className="spark";
+      sp.style.left=e.clientX+"px"; sp.style.top=e.clientY+"px";
+      sp.style.background=col; sp.style.boxShadow="0 0 8px "+col;
+      var sz=5+Math.random()*6; sp.style.width=sp.style.height=sz+"px";
+      sp.style.setProperty("--tx",(Math.cos(ang)*dist).toFixed(1)+"px");
+      sp.style.setProperty("--ty",(Math.sin(ang)*dist).toFixed(1)+"px");
+      document.body.appendChild(sp);
+      (function(el){ setTimeout(function(){ el.remove(); },680); })(sp);
+    }
+  },{passive:true});
+})();
+
+/* ---------- background music (mp3 instrumental, auto-play on first gesture) ---------- */
+(function(){
+  var sndBtn=document.getElementById("snd");
+  if(!sndBtn) return;
+  var SRC="audio/bg-music.mp3", VOL=0.38;
+  var audio=null, running=false, fadeT=null, ok=true;
+  function mk(){
+    audio=new Audio(SRC);
+    audio.loop=true; audio.preload="none"; audio.volume=0;
+    audio.addEventListener("error",function(){ ok=false; sndBtn.style.display="none"; });
+  }
+  function fadeTo(target,done){
+    if(fadeT){ clearInterval(fadeT); fadeT=null; }
+    var step=(target-audio.volume)/12 || 0;
+    fadeT=setInterval(function(){
+      var v=audio.volume+step;
+      if(step===0 || (step>0&&v>=target) || (step<0&&v<=target)){ v=target; clearInterval(fadeT); fadeT=null; if(done) done(); }
+      audio.volume=Math.max(0,Math.min(1,v));
+    },45);
+  }
+  function on(){
+    if(!ok) return;
+    if(!audio) mk();
+    var p=audio.play(); if(p&&p.catch) p.catch(function(){});
+    running=true; fadeTo(VOL);
+    sndBtn.classList.add("on"); sndBtn.setAttribute("aria-pressed","true"); sndBtn.title="Tắt nhạc nền";
+    try{ localStorage.setItem("snd","on"); }catch(e){}
+  }
+  function off(){
+    running=false;
+    if(audio){ fadeTo(0,function(){ try{ audio.pause(); }catch(e){} }); }
+    sndBtn.classList.remove("on"); sndBtn.setAttribute("aria-pressed","false"); sndBtn.title="Bật nhạc nền";
+    try{ localStorage.setItem("snd","off"); }catch(e){}
+  }
+  sndBtn.addEventListener("click",function(){ running?off():on(); });
+  var want=null; try{ want=localStorage.getItem("snd"); }catch(e){}
+  if(want!=="off"){                 /* mặc định tự phát, trừ khi khách đã tự tắt */
+    var kick=function(e){
+      if(e&&e.target&&e.target.closest&&e.target.closest("#snd")) return;
+      if(!running) on();
+      window.removeEventListener("pointerdown",kick);
+      window.removeEventListener("keydown",kick);
+      window.removeEventListener("touchstart",kick);
+    };
+    window.addEventListener("pointerdown",kick);
+    window.addEventListener("keydown",kick);
+    window.addEventListener("touchstart",kick);
+  }
+})();
+
+/* ---------- video background switcher ---------- */
+(function(){
+  var html=document.documentElement, vid=document.getElementById("bgvid");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SRC={vortex:"bg/vortex",blackhole:"bg/blackhole",flowers:"bg/flowers"};
+  var opts=document.querySelectorAll(".bgopt");
+  function apply(b,save){
+    if(b!=="stars" && !SRC[b]) b="vortex";
+    opts.forEach(function(o){ o.classList.toggle("sel", o.getAttribute("data-bg")===b); });
+    if(save){ try{ localStorage.setItem("bg",b); }catch(e){} }
+    window.__vbgOn = (b!=="stars");
+    if(b==="stars"){
+      html.classList.remove("vbg");
+      if(vid){ try{ vid.pause(); }catch(e){} }
+      return;
+    }
+    if(vid){
+      vid.poster=SRC[b]+".jpg";
+      if(vid.getAttribute("data-cur")!==b){ vid.setAttribute("data-cur",b); vid.src=SRC[b]+".mp4"; try{ vid.load(); }catch(e){} }
+      var p=vid.play(); if(p&&p.catch){ p.catch(function(){}); }
+    }
+    html.classList.add("vbg");
+  }
+  opts.forEach(function(o){ o.addEventListener("click",function(){ apply(o.getAttribute("data-bg"),true); }); });
+  var b=null; try{ var s=localStorage.getItem("bg"); if(s!==null) b=s; }catch(e){}
+  if(b===null){ var BG=["stars","vortex","blackhole","flowers"]; b=BG[Math.floor(Math.random()*BG.length)]; } /* gacha: random nền khi chưa chọn */
+  if(reduce) b="stars";
+  apply(b,false);
+})();
+
+/* ---------- skin panel open/close ---------- */
+(function(){
+  var btn=document.getElementById("skinBtn"), panel=document.getElementById("skinPanel");
+  if(!btn||!panel) return;
+  function set(open){ panel.hidden=!open; btn.setAttribute("aria-expanded",open?"true":"false"); }
+  btn.addEventListener("click",function(){ set(panel.hidden); });
+  document.addEventListener("click",function(e){
+    if(panel.hidden) return;
+    if(panel.contains(e.target) || btn.contains(e.target)) return;
+    set(false);
+  });
+  document.addEventListener("keydown",function(e){ if((e.key==="Escape"||e.keyCode===27) && !panel.hidden) set(false); });
+})();
+
+/* ---------- click sound (game UI, independent of music) ---------- */
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return;
+  var actx=null;
+  function ensure(){ if(!actx){ try{ actx=new AC(); }catch(e){ return null; } } if(actx.state==="suspended"){ try{ actx.resume(); }catch(e){} } return actx; }
+  function click(){
+    var c=ensure(); if(!c) return;
+    var now=c.currentTime;
+    var o=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter();
+    o.type="square"; o.frequency.setValueAtTime(900,now); o.frequency.exponentialRampToValueAtTime(430,now+0.05);
+    f.type="lowpass"; f.frequency.value=2800;
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.exponentialRampToValueAtTime(0.055,now+0.004);
+    g.gain.exponentialRampToValueAtTime(0.0003,now+0.09);
+    o.connect(f); f.connect(g); g.connect(c.destination);
+    o.start(now); o.stop(now+0.1);
+    var o2=c.createOscillator(), g2=c.createGain();
+    o2.type="triangle"; o2.frequency.value=1600;
+    g2.gain.setValueAtTime(0.028,now); g2.gain.exponentialRampToValueAtTime(0.0003,now+0.03);
+    o2.connect(g2); g2.connect(c.destination);
+    o2.start(now); o2.stop(now+0.04);
+  }
+  var SEL=".btn,.nav-cta,.nav-links a,.th,.bgopt,.skin-btn,#copy,#snd,.gal-item,.lb-x";
+  document.addEventListener("click",function(e){
+    var t=e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if(t) click();
+  },{passive:true});
+})();
+
+/* ---------- gallery: tự load ảnh từ images/gallery/ trên GitHub ---------- */
+(function(){
+  var box=document.getElementById("gal");
+  if(!box) return;
+  var REPO="Tridepzal/tridepzal.github.io", DIR="images/gallery", BRANCH="main";
+  var IMG=/\.(jpe?g|png|gif|webp|avif|svg)$/i;
+  function cap(name){ return name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," ").replace(/\s+/g," ").trim(); }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function empty(){
+    box.innerHTML='<div class="gal-msg">📸 <b>Chưa có ảnh feedback!</b><br>Thả ảnh acc / feedback vào thư mục <code>images/gallery/</code> trên GitHub là ảnh tự hiện ở đây.</div>';
+  }
+  var lb=document.getElementById("lb"), lbi=document.getElementById("lbimg"), lbc=document.getElementById("lbcap");
+  function openLb(url,c){ if(!lb){ window.open(url,"_blank"); return; } lbi.src=url; lbi.alt=c; lbc.textContent=c; lb.classList.add("open"); }
+  function closeLb(){ if(!lb) return; lb.classList.remove("open"); lbi.src=""; }
+  if(lb){
+    var x=document.getElementById("lbx");
+    if(x) x.addEventListener("click",closeLb);
+    lb.addEventListener("click",function(e){ if(e.target===lb) closeLb(); });
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape"||e.keyCode===27) closeLb(); });
+  }
+  function render(files){
+    var imgs=files.filter(function(f){ return f && f.type==="file" && IMG.test(f.name); });
+    if(!imgs.length){ empty(); return; }
+    imgs.sort(function(a,b){ return b.name.localeCompare(a.name,undefined,{numeric:true}); });
+    box.innerHTML="";
+    imgs.forEach(function(f,i){
+      var url=f.download_url||("https://raw.githubusercontent.com/"+REPO+"/"+BRANCH+"/"+DIR+"/"+encodeURIComponent(f.name));
+      var c=cap(f.name);
+      var d=document.createElement("div");
+      d.className="gal-item"; d.style.animationDelay=(i*0.05).toFixed(2)+"s";
+      d.innerHTML='<img loading="lazy" src="'+esc(url)+'" alt="'+esc(c)+'"><span class="gal-cap">'+esc(c)+'</span>';
+      d.addEventListener("click",function(){ openLb(url,c); });
+      box.appendChild(d);
+    });
+  }
+  fetch("https://api.github.com/repos/"+REPO+"/contents/"+DIR+"?ref="+BRANCH,{headers:{Accept:"application/vnd.github+json"}})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){ if(Array.isArray(d)) render(d); else empty(); })
+    .catch(function(){ empty(); });
+})();
+</script>
+</body>
+</html>
