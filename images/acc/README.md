@@ -45,6 +45,14 @@ Các ô:
 
 Acc thêm **sau cùng** trong file sẽ hiện **đầu tiên** (mới nhất).
 
+## Acc game khác (Steam…)
+Xem khối `ST1001` (Black Myth: Wukong) trong `acc.json` làm mẫu. Khác acc Genshin ở các ô:
+- `game` (mã ngắn, VD `"wukong"`) + `gameTen` (tên hiện trên web). Có từ 2 game trở lên thì web tự hiện hàng nút lọc "Trò chơi".
+- `loai`: `"steam"`, `nenTang`: `"Steam"`.
+- `noiBat`: vài điểm nổi bật (hiện thành nhãn xanh). `thongTin`: tối đa 3 cặp `["Tên", "Giá trị"]` hiện thành ô nhỏ.
+- `giaGoc`: giá cũ để gạch ngang. Web tự tính % giảm và hiện nhãn SALE.
+Không cần các ô `server`, `ar`, `nhanVat5`, `vuKhi5`, `nguyenThach`.
+
 ## ⚠️ Tuyệt đối KHÔNG ghi vào acc.json
 Email acc, mật khẩu, mã xác minh. Web này **công khai** — ai cũng đọc được file này.
 Che thông tin nhạy cảm (UID đầy đủ, mail) trong ảnh trước khi đăng.

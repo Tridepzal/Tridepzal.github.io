@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "ma": "ST1001",
+    "game": "wukong",
+    "gameTen": "Black Myth: Wukong",
+    "loai": "steam",
+    "nenTang": "Steam",
+    "tieuDe": "Acc Steam Black Myth: Wukong",
+    "noiBat": ["Có sẵn game Black Myth: Wukong", "Kèm email", "Đổi được email, SĐT, mật khẩu"],
+    "thongTin": [["Nền tảng", "Steam"], ["Kèm email", "Có"], ["Giao acc", "Qua Discord"]],
+    "giaGoc": 700000,
+    "gia": 550000,
+    "trangThai": "con",
+    "anh": ["images/acc/st1001-wukong.webp"],
+    "ghiChu": [
+      "Nhận acc xong, đổi email và số điện thoại trong Steam sang của bạn.",
+      "Đổi mật khẩu Steam ngay sau khi nhận acc."
+    ]
+  }
+]
