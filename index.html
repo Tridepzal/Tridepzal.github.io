@@ -100,6 +100,7 @@ section{margin-bottom:34px}
 .cover{aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--panel2)}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .ph.steam{background:linear-gradient(135deg,#2a3f5f,#0d1626 70%)}
+.ph.viethoa{background:linear-gradient(135deg,#b8325a,#3a0f22 70%)}
 .mau.sale{background:var(--danger);color:#fff}
 .ch.g{background:var(--accentSoft);color:var(--accent)}
 .price s{display:block;font-size:12px;color:var(--muted);line-height:1.1}
@@ -312,7 +313,7 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
       </div>
 
       <div class="sec-h">
-        <div><small>Shop acc</small><h2>Acc game đang bán</h2></div>
+        <div><small>Shop acc</small><h2>Acc &amp; game đang bán</h2></div>
         <span class="count" id="count">Đang tải…</span>
       </div>
       <div class="grid" id="grid"></div>
@@ -392,7 +393,7 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
 <script>
 (function(){
   var DISCORD="https://discord.gg/JUeDUaZTF";
-  var LOAI={reroll:"Reroll",build:"Build sẵn",yeucau:"Theo yêu cầu",steam:"Acc Steam"};
+  var LOAI={reroll:"Reroll",build:"Build sẵn",yeucau:"Theo yêu cầu",steam:"Acc Steam",viethoa:"Bản Việt hóa"};
   var TT={con:["Còn hàng","st-con"],"giu-cho":["Đang giữ","st-giu"],"da-ban":["Đã bán","st-ban"]};
   var all=[], state={game:"all",type:"all",server:"all",q:"",sort:"new",only:false};
   /* acc không ghi "game" = acc Genshin */
@@ -525,7 +526,7 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
     chips("fGame","game",games);
     $("fGame").style.display=games.length>2?"":"none";
     var types=[{v:"all",t:"Tất cả",n:all.length}];
-    ["reroll","build","yeucau","steam"].forEach(function(k){var n=cnt(function(a){return a.loai===k;});if(n)types.push({v:k,t:LOAI[k],n:n});});
+    ["reroll","build","yeucau","steam","viethoa"].forEach(function(k){var n=cnt(function(a){return a.loai===k;});if(n)types.push({v:k,t:LOAI[k],n:n});});
     chips("fType","type",types);
     var servers=[{v:"all",t:"Mọi server",n:all.length}];
     ["Asia","America","Europe","TW/HK/MO"].forEach(function(s){var n=cnt(function(a){return a.server===s;});if(n)servers.push({v:s,t:s,n:n});});
@@ -569,7 +570,8 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
         '<div><h4>Vũ khí 5★</h4><div class="chars">'+w+'</div></div>'
         :((a.noiBat||[]).length?'<div><h4>Điểm nổi bật</h4><div class="chars">'+chipList(a)+'</div></div>':''))+notes+
         '<div class="mact">'+(sold?'<button class="buy" disabled>Acc đã bán</button>':'<button class="buy" data-buy="'+esc(a.ma)+'">Mua qua Discord</button>')+
-        '<button class="btn ghost" id="mCopy">Copy mã #'+esc(a.ma)+'</button></div>'+
+        '<button class="btn ghost" id="mCopy">Copy mã #'+esc(a.ma)+'</button>'+
+        (a.lienKet||[]).filter(function(l){return l&&/^https:\/\//.test(l[1]);}).map(function(l){return '<a class="btn ghost" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';}).join("")+'</div>'+
       '</div>';
     $("modal").classList.add("open");document.body.style.overflow="hidden";
     $("mx").onclick=closeDetail;$("mx").focus();

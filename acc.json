@@ -6,15 +6,76 @@
     "loai": "steam",
     "nenTang": "Steam",
     "tieuDe": "Acc Steam Black Myth: Wukong",
-    "noiBat": ["Có sẵn game Black Myth: Wukong", "Kèm email", "Đổi được email, SĐT, mật khẩu"],
-    "thongTin": [["Nền tảng", "Steam"], ["Kèm email", "Có"], ["Giao acc", "Qua Discord"]],
+    "noiBat": [
+      "Có sẵn game Black Myth: Wukong",
+      "Kèm email",
+      "Đổi được email, SĐT, mật khẩu"
+    ],
+    "thongTin": [
+      [
+        "Nền tảng",
+        "Steam"
+      ],
+      [
+        "Kèm email",
+        "Có"
+      ],
+      [
+        "Giao acc",
+        "Qua Discord"
+      ]
+    ],
     "giaGoc": 700000,
     "gia": 550000,
     "trangThai": "con",
-    "anh": ["images/acc/st1001-wukong.webp"],
+    "anh": [
+      "images/acc/st1001-wukong.webp"
+    ],
     "ghiChu": [
       "Nhận acc xong, đổi email và số điện thoại trong Steam sang của bạn.",
       "Đổi mật khẩu Steam ngay sau khi nhận acc."
+    ]
+  },
+  {
+    "ma": "VH1001",
+    "game": "pukey",
+    "gameTen": "PUKEY GODDESS SHOT TRICK",
+    "loai": "viethoa",
+    "nenTang": "PC (Steam)",
+    "tieuDe": "Bản Việt hóa PUKEY GODDESS SHOT TRICK",
+    "noiBat": [
+      "Bản dịch tiếng Việt do shop thực hiện",
+      "Cài nhanh: chép 3 file vào thư mục game",
+      "Cần có game gốc trên Steam"
+    ],
+    "thongTin": [
+      [
+        "Loại",
+        "Bản vá dịch"
+      ],
+      [
+        "Dung lượng",
+        "~2 MB"
+      ],
+      [
+        "Cần game gốc",
+        "Có"
+      ]
+    ],
+    "gia": 20000,
+    "trangThai": "con",
+    "anh": [
+      "images/acc/vh1001-pukey.webp"
+    ],
+    "lienKet": [
+      [
+        "Mua game gốc trên Steam",
+        "https://store.steampowered.com/search/?term=Drunken+Goddess+Reflux"
+      ]
+    ],
+    "ghiChu": [
+      "Đây là bản vá tiếng Việt, KHÔNG kèm game. Bạn cần mua game gốc trên Steam (tên quốc tế: Drunken Goddess Reflux).",
+      "Nhận file Việt hóa + hướng dẫn cài qua ticket Discord."
     ]
   }
 ]
