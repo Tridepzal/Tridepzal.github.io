@@ -7,11 +7,16 @@
     "nenTang": "Steam",
     "tieuDe": "Acc Steam Black Myth: Wukong",
     "noiBat": [
+      "Acc đã chơi, pass lại",
       "Có sẵn game Black Myth: Wukong",
       "Kèm email",
       "Đổi được email, SĐT, mật khẩu"
     ],
     "thongTin": [
+      [
+        "Tình trạng",
+        "Đã chơi, pass lại"
+      ],
       [
         "Nền tảng",
         "Steam"
@@ -26,12 +31,13 @@
       ]
     ],
     "giaGoc": 700000,
-    "gia": 550000,
+    "gia": 450000,
     "trangThai": "con",
     "anh": [
       "images/acc/st1001-wukong.webp"
     ],
     "ghiChu": [
+      "Acc đã chơi, pass lại cho bạn (không phải acc mới).",
       "Nhận acc xong, đổi email và số điện thoại trong Steam sang của bạn.",
       "Đổi mật khẩu Steam ngay sau khi nhận acc."
     ]
