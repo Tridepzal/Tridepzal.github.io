@@ -77,5 +77,22 @@
       "Đây là bản vá tiếng Việt, KHÔNG kèm game. Bạn cần mua game gốc trên Steam (tên quốc tế: Drunken Goddess Reflux).",
       "Nhận file Việt hóa + hướng dẫn cài qua ticket Discord."
     ]
+  },
+  {
+    "ma": "GS1001",
+    "tieuDe": "test",
+    "loai": "reroll",
+    "server": "Asia",
+    "ar": 41,
+    "nhanVat5": [],
+    "vuKhi5": [],
+    "gia": 150000,
+    "trangThai": "con",
+    "anh": [
+      "images/acc/gs1001-1.webp"
+    ],
+    "ghiChu": [
+      "Acc trắng thông tin, nhận acc xong tự đổi mail & mật khẩu."
+    ]
   }
 ]
