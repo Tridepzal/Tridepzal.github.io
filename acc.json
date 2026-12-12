@@ -63,10 +63,6 @@
       ]
     ],
     "gia": 20000,
-    "trangThai": "con",
-    "anh": [
-      "images/acc/vh1001-pukey.webp"
-    ],
     "lienKet": [
       [
         "Mua game gốc trên Steam",
@@ -74,8 +70,12 @@
       ]
     ],
     "ghiChu": [
-      "Đây là bản vá tiếng Việt, KHÔNG kèm game. Bạn cần mua game gốc trên Steam (tên quốc tế: Drunken Goddess Reflux).",
-      "Nhận file Việt hóa + hướng dẫn cài qua ticket Discord."
+      "Đây là bản vá tiếng Việt,  kèm game. Bạn cần k cần  mua game gốc trên Steam (tên quốc tế: Drunken Goddess Reflux).",
+      "Nhận file game Việt hóa + hướng dẫn cài qua ticket Discord."
+    ],
+    "trangThai": "con",
+    "anh": [
+      "images/acc/vh1001-pukey.webp"
     ]
   }
 ]
