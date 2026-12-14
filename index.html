@@ -4,204 +4,261 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trisr Genshin Store</title>
-<meta name="description" content="Trisr Genshin Store – bán acc Genshin reroll, acc build sẵn, acc Steam, nhận cày acc. Chốt đơn & bàn giao an toàn qua Discord.">
+<meta name="description" content="Trisr Genshin Store – bán acc Genshin reroll, acc build sẵn, acc Steam, bản Việt hóa, nhận cày acc. Chốt đơn & bàn giao an toàn qua Discord.">
 <script>
-(function(){try{var t=localStorage.getItem("ts-theme");if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
+(function(){try{var t=localStorage.getItem("ts-theme")||"light";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f3f5f2; --panel:#ffffff; --panel2:#f7f8f6; --line:#e2e6e0; --text:#1d2420; --muted:#66706a;
-  --accent:#17946b; --accent2:#0f7354; --accentSoft:#e1f3ec; --gold:#c9921a; --goldSoft:#fbf0d6;
-  --danger:#cf3d3d; --dangerSoft:#fbe4e4; --side:#14201b; --sideText:#cfe0d8; --shadow:0 2px 10px rgba(20,32,27,.06);
-  --r:14px;
+  --bg:#f4f5f7; --panel:#ffffff; --panel2:#f7f8fa; --line:#e6e8ec; --text:#1b1d22; --muted:#6b7280;
+  --red:#e5383b; --red2:#c92a2d; --redSoft:#fdecec; --ok:#16a34a; --okSoft:#e7f6ec; --gold:#d48806; --goldSoft:#fff4dc;
+  --blue:#2563eb; --blueSoft:#e8efff; --shadow:0 1px 3px rgba(16,24,40,.06),0 1px 2px rgba(16,24,40,.04); --r:14px;
 }
 [data-theme="dark"]{
-  --bg:#0f1412; --panel:#171e1b; --panel2:#1c2420; --line:#27322d; --text:#e8efe9; --muted:#93a19a;
-  --accent:#2fc08f; --accent2:#25a079; --accentSoft:#183229; --gold:#f0b93a; --goldSoft:#3a2f14;
-  --danger:#ef6262; --dangerSoft:#3a1d1d; --side:#0b100e; --sideText:#b9cbc2; --shadow:0 2px 14px rgba(0,0,0,.35);
+  --bg:#111318; --panel:#1a1d24; --panel2:#20242c; --line:#2b303a; --text:#eceef2; --muted:#9aa1ad;
+  --red:#ff5a5f; --red2:#e5484d; --redSoft:#3a1c1f; --ok:#3ecf74; --okSoft:#163223; --gold:#f5b73b; --goldSoft:#3a2f14;
+  --blue:#6b9bff; --blueSoft:#1c2640; --shadow:0 2px 10px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;transition:background .2s,color .2s}
-a{color:var(--accent);text-decoration:none}
-button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
 img{max-width:100%;display:block}
 .ico{width:18px;height:18px;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 
-/* ---------- thanh bên ---------- */
-.sb{position:fixed;inset:0 auto 0 0;width:250px;background:var(--side);color:var(--sideText);display:flex;flex-direction:column;z-index:40;transition:transform .25s;overflow-y:auto}
-.brand{padding:22px 18px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.06)}
-.logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#2fc08f,#0f7354 60%,#c9921a);display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px;letter-spacing:.5px;box-shadow:0 4px 14px rgba(47,192,143,.35)}
-.brand b{display:block;color:#fff;font-size:16px;line-height:1.2}
-.brand small{color:#8fa79b;font-size:12px}
-.nav{padding:14px 10px;display:flex;flex-direction:column;gap:2px}
-.nav .lbl{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#6f877b;padding:12px 12px 6px}
-.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--sideText);font-weight:500;font-size:14.5px}
-.nav a:hover,.nav a.on{background:rgba(47,192,143,.12);color:#fff}
-.nav a.on .ico{color:#2fc08f}
-.sb-foot{margin-top:auto;padding:16px}
-.btn-dc{display:flex;align-items:center;justify-content:center;gap:8px;background:#5865f2;color:#fff;border-radius:12px;padding:11px 14px;font-weight:600;border:0;width:100%}
-.btn-dc:hover{background:#4752c4}
-.sb-foot p{font-size:12px;color:#7d9489;margin:10px 0 0;text-align:center}
+/* ---------- thanh trên cùng ---------- */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff6b6e,#e5383b 55%,#a4161a);display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px;box-shadow:0 3px 10px rgba(229,56,59,.35)}
+.brand b{font-size:15.5px;line-height:1.15;display:block}
+.brand small{font-size:11.5px;color:var(--muted)}
+.menu{display:flex;gap:4px}
+.menu a{padding:8px 12px;border-radius:10px;font-weight:600;font-size:14.5px;color:var(--text)}
+.menu a:hover{background:var(--panel2);color:var(--red)}
+.search{flex:1;max-width:420px;margin-left:auto;position:relative}
+.search input{width:100%;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:0 16px 0 40px;font:inherit;font-size:14px;outline:none}
+.search input:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--redSoft);background:var(--panel)}
+.search .ico{position:absolute;left:14px;top:12px;color:var(--muted)}
+.tools{display:flex;gap:6px;align-items:center}
+.tbtn{height:40px;width:40px;border-radius:10px;border:1px solid transparent;background:none;display:grid;place-items:center;color:var(--muted)}
+.tbtn:hover{background:var(--panel2);color:var(--text)}
+.tbtn[aria-pressed="true"]{color:var(--red)}
+.btn-red{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-weight:700;font-size:14px;white-space:nowrap}
+.btn-red:hover{background:var(--red2)}
+.burger{display:none}
+.tagline{background:var(--panel);border-bottom:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--muted);padding:5px 12px}
+.tagline b{color:var(--red)}
+.mnav{display:none}
 
-/* ---------- phần chính ---------- */
-.main{margin-left:250px;min-height:100vh;display:flex;flex-direction:column}
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 24px}
-.burger{display:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;place-items:center;color:var(--text)}
-.search{flex:1;max-width:620px;margin:0 auto;position:relative}
-.search input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:0 14px 0 42px;font:inherit;outline:none}
-.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accentSoft)}
-.search .ico{position:absolute;left:14px;top:13px;color:var(--muted)}
-.tools{display:flex;gap:8px;align-items:center}
-.tbtn{height:42px;min-width:42px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);display:grid;place-items:center;padding:0 10px}
-.tbtn:hover{border-color:var(--accent);color:var(--accent)}
-.tbtn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
-.wrap{padding:22px 24px 40px;max-width:1280px;width:100%;margin:0 auto}
-section{margin-bottom:34px}
-.sec-h{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);padding:14px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
-.sec-h small{display:block;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
-.sec-h h2{margin:0;font-size:19px;line-height:1.25}
-.sec-h .count{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+/* ---------- banner ---------- */
+.hero{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:20px 0 14px}
+.slider{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/7;background:#14161c;box-shadow:var(--shadow)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .6s;display:flex;align-items:flex-end;color:#fff}
+.slide.on{opacity:1;z-index:1}
+.slide>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,14,.85) 0%,rgba(10,10,14,.45) 55%,rgba(10,10,14,.1))}
+.slide .tx{position:relative;z-index:2;padding:28px 32px;max-width:560px}
+.slide .kick{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:var(--red);border-radius:6px;padding:3px 9px;margin-bottom:10px}
+.slide h2{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:800}
+.slide p{margin:0 0 16px;opacity:.88;font-size:15px}
+.slide .pr{font-size:22px;font-weight:800;margin-bottom:14px}
+.slide .pr s{font-size:15px;opacity:.6;font-weight:500;margin-left:8px}
+.slide .pic{position:absolute;right:6%;top:50%;transform:translateY(-50%);z-index:2;width:30%;max-width:240px;aspect-ratio:1;border-radius:16px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.5);border:3px solid rgba(255,255,255,.15)}
+.slide .pic img{width:100%;height:100%;object-fit:cover}
+.s-sale{background:radial-gradient(circle at 80% 30%,#7a1d22,#1a0d10 70%)}
+.s-sale .tx{max-width:58%}
+.s-sale::after{background:linear-gradient(90deg,rgba(10,5,6,.6),transparent 70%)}
+.arr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;display:grid;place-items:center;font-size:20px;opacity:0;transition:.2s}
+.slider:hover .arr{opacity:1}
+.arr.l{left:12px}.arr.r{right:12px}
+.dots{position:absolute;left:0;right:0;bottom:12px;z-index:3;display:flex;justify-content:center;gap:6px}
+.dots button{width:8px;height:8px;border-radius:999px;border:0;background:rgba(255,255,255,.5);padding:0;transition:.25s}
+.dots button.on{width:22px;background:#fff}
+.side-ban{border-radius:18px;overflow:hidden;position:relative;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;background:linear-gradient(160deg,#ff8a5b 0%,#e5383b 45%,#5b0f1a 100%);box-shadow:var(--shadow);min-height:100%}
+.side-ban::before{content:"";position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
+.side-ban::after{content:"";position:absolute;right:30px;top:40px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.1)}
+.side-ban .soon{position:absolute;top:18px;left:18px;font-size:12px;font-weight:800;background:#fff;color:var(--red);border-radius:999px;padding:4px 11px;z-index:1}
+.side-ban h3{margin:0 0 4px;font-size:24px;line-height:1.2;position:relative;z-index:1}
+.side-ban p{margin:0 0 14px;opacity:.9;font-size:14px;position:relative;z-index:1}
+.side-ban .go{align-self:flex-start;background:#fff;color:#c92a2d;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;position:relative;z-index:1}
 
-/* thông báo */
-.notice{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
-.notice h1{margin:0 0 6px;font-size:22px;line-height:1.3}
-.notice h1 span{color:var(--accent)}
-.notice ul{margin:0;padding-left:18px;color:var(--muted)}
-.notice li{margin:2px 0}
-.notice li b{color:var(--text)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:8px}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-.d-con{background:var(--accent)} .d-giu{background:var(--gold)} .d-ban{background:var(--danger)}
+/* ---------- danh mục ---------- */
+.cats{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);display:flex;justify-content:center;gap:8px;padding:10px;margin-bottom:22px;box-shadow:var(--shadow);flex-wrap:wrap}
+.cat{display:flex;align-items:center;gap:10px;padding:8px 18px;border-radius:12px;border:0;background:none;font-weight:600;font-size:14.5px}
+.cat:hover,.cat.on{background:var(--redSoft);color:var(--red)}
+.cat .ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px}
+.ci.g{background:#e8f7f0}.ci.s{background:#e8efff}.ci.v{background:#fdeef3}.ci.n{background:#fff3e0}
+[data-theme="dark"] .ci{background:var(--panel2)!important}
+.cat .soon-s{font-size:10.5px;font-weight:800;color:#fff;background:var(--gold);border-radius:6px;padding:1px 6px}
 
-/* bộ lọc */
-.filters{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
-.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.frow .fl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-right:4px;min-width:62px}
-.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
-.chip:hover{border-color:var(--accent)}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.chip .n{font-size:12px;background:rgba(127,127,127,.18);border-radius:999px;padding:0 7px;line-height:18px}
-.chip.on .n{background:rgba(255,255,255,.25)}
-.sel{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:0 10px;font:inherit;font-size:14px}
-.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
-.chk input{accent-color:var(--accent);width:16px;height:16px}
-.frow .push{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* ---------- khung mục ---------- */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px 20px;margin-bottom:22px;box-shadow:var(--shadow)}
+.box-h{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.box-h h2{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
+.box-h .hi{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:#fff;background:var(--red);font-size:16px}
+.box-h .sub{color:var(--muted);font-size:13.5px}
+.box-h .more{margin-left:auto;color:var(--red);font-weight:600;font-size:14px;background:none;border:0}
+.box-h .more:hover{text-decoration:underline}
+.sale-box{border-color:color-mix(in srgb,var(--red) 35%,var(--line));background:linear-gradient(180deg,var(--redSoft),var(--panel) 90px)}
 
-/* lưới acc */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s;cursor:pointer;position:relative}
-.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.cover{aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--panel2)}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.ph.steam{background:linear-gradient(135deg,#2a3f5f,#0d1626 70%)}
-.ph.viethoa{background:linear-gradient(135deg,#b8325a,#3a0f22 70%)}
-.mau.sale{background:var(--danger);color:#fff}
-.ch.g{background:var(--accentSoft);color:var(--accent)}
-.price s{display:block;font-size:12px;color:var(--muted);line-height:1.1}
-.price .off{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:800;color:#fff;background:var(--danger);border-radius:6px;padding:1px 6px;vertical-align:3px}
-.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
-.ph.reroll{background:linear-gradient(135deg,#1f8a6a,#0f3f35 70%)}
-.ph.build{background:linear-gradient(135deg,#7a5bd6,#2a1f55 70%)}
-.ph.yeucau{background:linear-gradient(135deg,#d08a1e,#5a3608 70%)}
-.ph::before{content:"✦";position:absolute;right:14px;top:6px;font-size:64px;opacity:.15}
-.ph .big{font-size:20px;font-weight:800;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.35)}
-.ph .sm{font-size:12px;opacity:.85}
-.tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(4px)}
-.mau{position:absolute;top:10px;right:10px;font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 9px;border-radius:6px;background:#ffd43b;color:#3b2f00}
-.cbody{padding:14px 16px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
-.chead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.code{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px}
-.ctitle{margin:2px 0 0;font-size:16px;font-weight:700;line-height:1.3}
-.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.st-con{background:var(--accentSoft);color:var(--accent)}
+/* ---------- bộ lọc ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:0 0 14px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:500}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip .n{font-size:11.5px;opacity:.7}
+.sep{width:1px;height:22px;background:var(--line)}
+.sel{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:0 10px;font:inherit;font-size:13.5px}
+.chk{display:inline-flex;gap:7px;align-items:center;font-size:13.5px;cursor:pointer;margin-left:auto}
+.chk input{accent-color:var(--red);width:16px;height:16px}
+
+/* ---------- thẻ acc dọc ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(16,24,40,.12);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+.card:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cv{aspect-ratio:4/5;position:relative;overflow:hidden;background:var(--panel2)}
+.cv .blur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.75);transform:scale(1.1)}
+.cv img.im{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.card:hover .cv img.im{transform:scale(1.04)}
+.badges{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:flex-start;z-index:2;pointer-events:none}
+.bd{font-size:11px;font-weight:800;letter-spacing:.3px;padding:3px 8px;border-radius:6px;color:#fff;background:rgba(0,0,0,.55);backdrop-filter:blur(4px)}
+.bd.hot{background:var(--red)}
+.bd.off{background:#ff7a00}
+.bd.mau{background:#ffd43b;color:#3b2f00}
+.cb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ct{font-weight:700;font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+.meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.st{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:11.5px;padding:1px 7px;border-radius:999px}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-con{background:var(--okSoft);color:var(--ok)}
 .st-giu{background:var(--goldSoft);color:var(--gold)}
-.st-ban{background:var(--dangerSoft);color:var(--danger)}
-.chars{display:flex;flex-wrap:wrap;gap:6px}
-.ch{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:7px;background:var(--goldSoft);color:var(--gold)}
-.ch.w{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;color:var(--muted)}
-.stats div{background:var(--panel2);border-radius:8px;padding:6px 8px}
-.stats b{display:block;font-size:14px;color:var(--text)}
-.cfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-top:1px solid var(--line);background:var(--panel2)}
-.price small{display:block;font-size:11px;color:var(--muted)}
-.price b{font-size:19px;color:var(--danger);font-weight:800}
-.price b.lh{font-size:16px;color:var(--accent)}
-.buy{border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.buy:hover{background:var(--accent2)}
-.buy[disabled]{background:var(--line);color:var(--muted);cursor:not-allowed}
-.empty{grid-column:1/-1;text-align:center;padding:40px 20px;background:var(--panel);border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+.st-ban{background:var(--panel2);color:var(--muted)}
+.price{margin-top:auto;padding-top:6px}
+.price b{font-size:17px;color:var(--red);font-weight:800}
+.price s{font-size:12.5px;color:var(--muted);margin-left:6px}
+.price .lh{color:var(--blue);font-size:15px}
+.card.sold{opacity:.6}
+.card.sold .cv img.im{filter:grayscale(1)}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff}
+.ph.reroll{background:linear-gradient(160deg,#1f8a6a,#0f3f35 75%)}
+.ph.build{background:linear-gradient(160deg,#7a5bd6,#2a1f55 75%)}
+.ph.yeucau{background:linear-gradient(160deg,#d08a1e,#5a3608 75%)}
+.ph.steam{background:linear-gradient(160deg,#2a3f5f,#0d1626 75%)}
+.ph.viethoa{background:linear-gradient(160deg,#b8325a,#3a0f22 75%)}
+.ph::before{content:"✦";position:absolute;right:14px;top:30px;font-size:64px;opacity:.15}
+.ph .big{font-size:18px;font-weight:800;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ph .sm{font-size:12px;opacity:.85}
+.empty{grid-column:1/-1;text-align:center;padding:36px 20px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
 .empty b{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,230px);gap:14px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 
-/* dịch vụ */
-.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.svc .it{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
-.svc .it .k{width:40px;height:40px;border-radius:11px;background:var(--accentSoft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:10px}
-.svc .it h3{margin:0 0 4px;font-size:15.5px}
-.svc .it p{margin:0;color:var(--muted);font-size:14px}
-.svc .it.more{border-style:dashed;display:flex;flex-direction:column;justify-content:center}
-.cta-line{margin-top:14px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:10px 16px;font-weight:600;background:var(--accent);color:#fff;border:0}
-.btn:hover{background:var(--accent2)}
-.btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+/* ---------- nạp game sắp mở ---------- */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.game{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel);position:relative}
+.game .gv{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:#fff;position:relative}
+.game .gv .lt{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:46px;font-weight:800;opacity:.22;letter-spacing:-1px}
+.game .gv b{font-size:16px;line-height:1.25;position:relative}
+.game .gv small{opacity:.85;font-size:12px;position:relative}
+.game .bd{position:absolute;top:8px;left:8px;background:var(--gold)}
+.game .gb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.game .gb span{font-size:12.5px;color:var(--muted)}
+.notify{border:1px solid var(--red);color:var(--red);background:var(--panel);border-radius:10px;padding:7px 10px;font-weight:700;font-size:13px;text-align:center}
+.notify:hover{background:var(--red);color:#fff}
+.g1{background:linear-gradient(160deg,#5fb3d9,#1d4f78 80%)}
+.g2{background:linear-gradient(160deg,#8b6cf0,#24194f 80%)}
+.g3{background:linear-gradient(160deg,#f5c542,#5a3c08 80%)}
+.g4{background:linear-gradient(160deg,#4ed1b5,#0f4440 80%)}
+.g5{background:linear-gradient(160deg,#9aa3b5,#2a2f3a 80%)}
 
-/* các bước mua */
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;counter-reset:s}
-.steps .it{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 16px 60px;position:relative;box-shadow:var(--shadow)}
-.steps .it::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
-.steps h3{margin:0 0 4px;font-size:15px}
-.steps p{margin:0;color:var(--muted);font-size:14px}
+/* ---------- cách mua ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
+.steps .it{border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 56px;position:relative;background:var(--panel2)}
+.steps .it::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.steps h3{margin:0 0 3px;font-size:14.5px}
+.steps p{margin:0;color:var(--muted);font-size:13.5px}
 
-/* feedback */
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+/* ---------- khách hàng nói gì ---------- */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .gal-item{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--panel2);cursor:zoom-in;border:1px solid var(--line)}
 .gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .gal-item:hover img{transform:scale(1.05)}
 .gal-cap{position:absolute;inset:auto 0 0 0;padding:16px 10px 8px;font-size:12.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-.gal-msg{grid-column:1/-1;text-align:center;padding:28px;background:var(--panel);border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+.gal-msg{grid-column:1/-1;text-align:center;padding:26px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
 
-/* liên hệ */
-.contact{background:linear-gradient(135deg,var(--accent2),#0b3d2e);color:#fff;border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
-.contact h2{margin:0 0 6px;font-size:22px}
-.contact p{margin:0;opacity:.85}
-.contact .acts{display:flex;gap:10px;flex-wrap:wrap}
-.contact .btn{background:#fff;color:#0f7354}
-.contact .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+/* ---------- dịch vụ ---------- */
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.svc .it{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel2)}
+.svc .it .k{width:38px;height:38px;border-radius:10px;background:var(--redSoft);color:var(--red);display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:8px}
+.svc .it h3{margin:0 0 3px;font-size:15px}
+.svc .it p{margin:0;color:var(--muted);font-size:13.5px}
+.svc .it.more{border-style:dashed;display:flex;flex-direction:column;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 15px;font-weight:600;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.cta-line{margin-top:14px}
 
-/* nút discord nổi */
-.fab{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#5865f2;color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(88,101,242,.45);z-index:35}
+/* ---------- chân trang ---------- */
+footer{background:var(--panel);border-top:1px solid var(--line);margin-top:30px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:24px;padding:32px 20px 22px}
+.fgrid h4{margin:0 0 10px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.fgrid a,.fgrid p{display:block;color:var(--muted);font-size:14px;margin:0 0 7px}
+.fgrid a:hover{color:var(--red)}
+.fgrid .about{color:var(--muted);font-size:14px;margin:10px 0 12px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.pill.a{background:var(--okSoft);color:var(--ok)}.pill.b{background:var(--blueSoft);color:var(--blue)}.pill.c{background:var(--redSoft);color:var(--red)}
+.fbot{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12.5px;padding:14px 20px}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);font-size:14px;text-align:left}
+.linkbtn:hover{color:var(--red)}
+
+/* nút Discord nổi */
+.fab{position:fixed;right:20px;bottom:20px;width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(229,56,59,.45);z-index:35}
 .fab:hover{transform:scale(1.06)}
-.fab svg{width:28px;height:28px}
+.fab svg{width:26px;height:26px}
 
-/* bảng chi tiết */
-.modal{position:fixed;inset:0;background:rgba(5,10,8,.65);backdrop-filter:blur(3px);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+/* ---------- trang chi tiết acc ---------- */
+.modal{position:fixed;inset:0;background:rgba(10,12,16,.6);backdrop-filter:blur(3px);z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
 .modal.open{display:flex}
-.mbox{background:var(--panel);color:var(--text);border-radius:18px;width:min(940px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;grid-template-columns:1.15fr 1fr;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.4)}
-.mx{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:20px;z-index:2}
-.mimg{background:var(--panel2);padding:14px;display:flex;flex-direction:column;gap:10px}
-.mimg .main-img{aspect-ratio:16/10;border-radius:12px;overflow:hidden;position:relative;background:#000}
-.mimg .main-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.mimg .main-img .ph{border-radius:12px}
-.thumbs{display:flex;gap:8px;overflow-x:auto}
+.mbox{background:var(--bg);color:var(--text);border-radius:18px;width:min(1040px,100%);max-height:calc(100vh - 40px);overflow:auto;display:grid;grid-template-columns:1fr 330px;gap:16px;padding:16px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.mx{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;z-index:3}
+.mleft{display:flex;flex-direction:column;gap:14px;min-width:0}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.mimg{aspect-ratio:16/10;border-radius:12px;overflow:hidden;position:relative;background:#000}
+.mimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.mimg .blur{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(20px) brightness(.6)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
 .thumbs img{width:76px;height:52px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}
-.thumbs img.on{border-color:var(--accent);opacity:1}
-.minfo{padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px}
-.minfo h3{margin:0;font-size:21px;line-height:1.3;padding-right:36px}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.thumbs img.on{border-color:var(--red);opacity:1}
+.mcard h3{margin:4px 0 0;font-size:21px;line-height:1.3;padding-right:36px}
+.code{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;margin:12px 0 0}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;font-weight:600}
-.minfo h4{margin:0 0 6px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.minfo ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
-.mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
-.mact .buy{padding:12px 18px}
-.note-mau{margin-right:40px;background:#fff6cc;color:#5c4800;border-radius:10px;padding:8px 12px;font-size:13px}
+.mcard h4{margin:0 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.chars{display:flex;flex-wrap:wrap;gap:6px}
+.ch{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:7px;background:var(--goldSoft);color:var(--gold)}
+.ch.w{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+.ch.g{background:var(--okSoft);color:var(--ok)}
+.mcard ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+.order{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start;position:sticky;top:0;display:flex;flex-direction:column;gap:12px}
+.order h4{margin:0;font-size:16px}
+.order .ln{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.order .ln b{color:var(--text)}
+.order .ln .minus{color:var(--red)}
+.order .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:12px}
+.order .tot b{font-size:24px;color:var(--red)}
+.order .safe{background:var(--okSoft);color:var(--ok);border-radius:10px;padding:9px 12px;font-size:13px}
+.order .btn-red{padding:13px 16px;font-size:15px;width:100%}
+.order .btn-red[disabled]{background:var(--line);color:var(--muted);cursor:not-allowed}
+.order .btn{justify-content:center;width:100%}
+.note-mau{background:#fff6cc;color:#5c4800;border-radius:10px;padding:8px 12px;font-size:13px}
 [data-theme="dark"] .note-mau{background:#3a3210;color:#ffe58a}
 
 /* ảnh lớn feedback */
@@ -210,179 +267,264 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
 .lb img{max-height:82vh;border-radius:10px}
 .lb p{color:#ddd;margin:10px 0 0}
 .lb button{position:absolute;right:18px;top:14px;background:none;border:0;color:#fff;font-size:30px}
-
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);background:#14201b;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:calc(100% - 40px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);background:#1b1d22;color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:calc(100% - 40px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.veil{display:none}
 
-/* điện thoại & máy tính bảng */
-@media (max-width:980px){
-  .sb{transform:translateX(-100%)}
-  body.nav-open .sb{transform:none}
-  body.nav-open .veil{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:39}
-  .main{margin-left:0}
+/* ---------- máy tính bảng & điện thoại ---------- */
+@media (max-width:1020px){
+  .menu{display:none}
   .burger{display:grid}
-  .top{padding:10px 14px}
-  .wrap{padding:16px 14px 30px}
-  .notice,.contact{grid-template-columns:1fr}
+  .mnav.open{display:flex;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 20px 14px}
+  .mnav a{padding:10px 4px;font-weight:600;border-bottom:1px solid var(--line)}
+  .mnav a:last-child{border-bottom:0}
+  .hero{grid-template-columns:1fr}
+  .side-ban{min-height:150px}
+  .steps{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
   .mbox{grid-template-columns:1fr}
+  .order{position:static}
 }
-@media (max-width:560px){
-  .top .tools .hide-sm{display:none}
-  .notice h1{font-size:19px}
-  .frow .fl{min-width:auto;width:100%}
-  .frow .push{margin-left:0;width:100%}
-  .grid{grid-template-columns:1fr}
-  .fab{width:50px;height:50px;right:14px;bottom:14px}
+@media (max-width:640px){
+  .wrap{padding:0 12px}
+  .top .wrap{height:auto;flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}
+  .search{order:3;max-width:none;flex-basis:100%;margin:0}
+  .tools{margin-left:auto}
+  .brand small,.hide-sm{display:none}
+  .slider{aspect-ratio:4/3}
+  .slide .tx{padding:18px}
+  .slide h2{font-size:21px}
+  .slide p{font-size:13.5px;margin-bottom:12px}
+  .slide .pic{display:none}
+  .s-sale .tx{max-width:none}
+  .top .tools>.btn-red{display:none}
+  .side-ban{padding-top:54px;min-height:0}
+  .mbox{display:flex;flex-direction:column}
+  .mleft{display:contents}
+  .mleft>.mcard{order:3}
+  .mleft>.mcard:first-child{order:1}
+  .order{order:2}
+  .arr{display:none}
+  .cats{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
+  .cat{flex:none;padding:8px 10px}
+  .box{padding:14px 12px 16px;border-radius:14px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .row{grid-auto-columns:minmax(160px,46%)}
+  .games{grid-template-columns:repeat(2,1fr);gap:10px}
+  .steps{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  .chk{margin-left:0}
+  .sep{display:none}
+  .modal{padding:0}
+  .mbox{max-height:100vh;border-radius:0;padding:10px}
+  .fab{width:48px;height:48px;right:14px;bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<!-- ===== THANH BÊN TRÁI ===== -->
-<aside class="sb" id="sb">
-  <div class="brand">
-    <div class="logo">TS</div>
-    <div><b>Trisr Genshin Store</b><small>acc Genshin uy tín</small></div>
-  </div>
-  <nav class="nav" id="nav">
-    <div class="lbl">Cửa hàng</div>
-    <a href="#shop" class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M3 9h18M3 9v11h18V9M9 13h6"/></svg>Acc đang bán</a>
-    <a href="#cach-mua"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>Cách mua acc</a>
-    <a href="#feedback"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg>Feedback khách</a>
-    <div class="lbl">Dịch vụ</div>
-    <a href="#cay-acc"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Nhận cày acc</a>
-    <a href="#khac"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dịch vụ khác</a>
-    <div class="lbl">Hỗ trợ</div>
-    <a href="#lien-he"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Liên hệ</a>
-  </nav>
-  <div class="sb-foot">
-    <a class="btn-dc dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0015.4 3l-.6 1.3a18.4 18.4 0 00-5.6 0L8.6 3a19.7 19.7 0 00-4.9 1.4C.6 9 -.3 13.6.1 18.1a19.9 19.9 0 006 3l1.3-2.1a13 13 0 01-2-1l.5-.4a14.2 14.2 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>Vào Discord</a>
-    <p>DM: <b>DEV_Trisr</b></p>
-  </div>
-</aside>
-<div class="veil" id="veil"></div>
-
-<div class="main">
-  <!-- ===== THANH TRÊN ===== -->
-  <header class="top">
-    <button class="burger" id="burger" aria-label="Mở menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<!-- ===== THANH TRÊN ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <div class="logo">TS</div>
+      <div><b>Trisr Genshin Store</b><small>acc Genshin &amp; Steam uy tín</small></div>
+    </a>
+    <nav class="menu">
+      <a href="#shop">Acc đang bán</a>
+      <a href="#nap-game">Nạp game</a>
+      <a href="#cay-acc">Cày acc</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
     <label class="search">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Tìm nhân vật, vũ khí, mã acc…" autocomplete="off" aria-label="Tìm acc">
+      <input id="q" type="search" placeholder="Tìm nhân vật, game, mã acc…" autocomplete="off" aria-label="Tìm acc">
     </label>
     <div class="tools">
       <button class="tbtn hide-sm" id="music" aria-pressed="false" title="Bật/tắt nhạc nền" aria-label="Bật/tắt nhạc nền"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
       <button class="tbtn" id="theme" title="Đổi nền sáng/tối" aria-label="Đổi nền sáng/tối"><svg class="ico" id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg></button>
+      <a class="btn-red dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Vào Discord</a>
+      <button class="tbtn burger" id="burger" aria-label="Mở menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
-  </header>
+  </div>
+  <nav class="mnav" id="mnav">
+    <a href="#shop">Acc đang bán</a>
+    <a href="#nap-game">Nạp game (sắp mở)</a>
+    <a href="#cay-acc">Nhận cày acc</a>
+    <a href="#feedback">Khách hàng nói gì</a>
+    <a href="#lien-he">Liên hệ</a>
+  </nav>
+</header>
+<div class="tagline">Acc Genshin · Acc Steam · Bản Việt hóa — <b>chốt đơn &amp; bàn giao an toàn qua ticket Discord</b></div>
 
-  <main class="wrap">
-    <!-- ===== THÔNG BÁO ===== -->
-    <div class="notice">
-      <div>
-        <h1>Chào mừng đến <span>Trisr Genshin Store</span> ✦</h1>
-        <ul>
-          <li>Acc Genshin reroll / build sẵn &amp; acc Steam — <b>bàn giao an toàn qua ticket Discord</b>.</li>
-          <li>Bấm vào acc để xem chi tiết. Bấm <b>Mua qua Discord</b>: web tự copy mã acc, bạn dán mã vào ticket là xong.</li>
-          <li>Nhận acc xong nhớ <b>đổi email &amp; mật khẩu</b> ngay để toàn quyền sở hữu.</li>
-        </ul>
-        <div class="legend"><span><i class="dot d-con"></i>Còn hàng</span><span><i class="dot d-giu"></i>Đang giữ cho khách</span><span><i class="dot d-ban"></i>Đã bán</span></div>
+<main class="wrap">
+  <!-- ===== BANNER ===== -->
+  <div class="hero">
+    <div class="slider" id="slider" aria-roledescription="carousel">
+      <div class="slide on">
+        <img class="bg" src="images/art/hero-esports.jpg" alt="">
+        <div class="tx">
+          <span class="kick">Trisr Genshin Store</span>
+          <h2>Acc Genshin &amp; Steam<br>giao nhanh, uy tín</h2>
+          <p>Chọn acc trên web, bấm Mua qua Discord — web tự copy mã, bạn dán vào ticket là xong.</p>
+          <a class="btn-red" href="#shop">Xem acc đang bán →</a>
+        </div>
       </div>
-      <a class="btn dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Xem bảng giá trong Discord →</a>
+      <div class="slide">
+        <img class="bg" src="images/art/cta-gaming.jpg" alt="">
+        <div class="tx">
+          <span class="kick">Dịch vụ</span>
+          <h2>Nhận cày acc Genshin</h2>
+          <p>Reroll, cày AR, Vực Sâu, event, daily — báo giá trước, bàn giao đúng hẹn.</p>
+          <a class="btn-red" href="#cay-acc">Xem dịch vụ cày →</a>
+        </div>
+      </div>
+      <button class="arr l" id="prev" aria-label="Banner trước">‹</button>
+      <button class="arr r" id="next" aria-label="Banner sau">›</button>
+      <div class="dots" id="dots"></div>
     </div>
+    <a class="side-ban" href="#nap-game">
+      <span class="soon">SẮP MỞ</span>
+      <h3>Nạp game<br>giá tốt</h3>
+      <p>Genshin, Star Rail, Zenless… đang chuẩn bị. Vào Discord để nhận tin khi mở.</p>
+      <span class="go">Xem chi tiết →</span>
+    </a>
+  </div>
 
-    <!-- ===== ACC ĐANG BÁN ===== -->
-    <section id="shop">
-      <div class="filters" id="filters">
-        <div class="frow" id="fGame" style="display:none"><span class="fl">Trò chơi</span></div>
-        <div class="frow" id="fType"><span class="fl">Loại acc</span></div>
-        <div class="frow" id="fServer"><span class="fl">Server</span></div>
-        <div class="frow">
-          <span class="fl">Sắp xếp</span>
-          <select class="sel" id="sort" aria-label="Sắp xếp">
-            <option value="new">Mới nhất</option>
-            <option value="priceAsc">Giá thấp → cao</option>
-            <option value="priceDesc">Giá cao → thấp</option>
-            <option value="ar">AR cao nhất</option>
-            <option value="five">Nhiều 5★ nhất</option>
-          </select>
-          <div class="push"><label class="chk"><input type="checkbox" id="onlyAvail"> Chỉ hiện acc còn hàng</label></div>
-        </div>
-      </div>
+  <!-- ===== DANH MỤC ===== -->
+  <div class="cats" id="cats">
+    <button class="cat" data-cat="genshin"><span class="ci g">✦</span>Acc Genshin</button>
+    <button class="cat" data-cat="steam"><span class="ci s">🎮</span>Acc Steam</button>
+    <button class="cat" data-cat="viethoa"><span class="ci v">🔤</span>Bản Việt hóa</button>
+    <button class="cat" data-cat="nap"><span class="ci n">💎</span>Nạp game <span class="soon-s">SẮP MỞ</span></button>
+  </div>
 
-      <div class="sec-h">
-        <div><small>Shop acc</small><h2>Acc &amp; game đang bán</h2></div>
-        <span class="count" id="count">Đang tải…</span>
-      </div>
-      <div class="grid" id="grid"></div>
-    </section>
+  <!-- ===== ĐANG GIẢM GIÁ ===== -->
+  <section class="box sale-box" id="sale" hidden>
+    <div class="box-h">
+      <h2><span class="hi">⚡</span>Đang giảm giá</h2>
+      <span class="sub">Acc đang có giá tốt hơn giá gốc</span>
+      <button class="more" id="saleAll">Xem tất cả ›</button>
+    </div>
+    <div class="row" id="saleRow"></div>
+  </section>
 
-    <!-- ===== CÁCH MUA ===== -->
-    <section id="cach-mua">
-      <div class="sec-h"><div><small>Hướng dẫn</small><h2>Cách mua acc</h2></div></div>
-      <div class="steps">
-        <div class="it"><h3>Chọn acc</h3><p>Lọc theo loại, server hoặc gõ tên nhân vật. Bấm vào acc để xem chi tiết.</p></div>
-        <div class="it"><h3>Bấm "Mua qua Discord"</h3><p>Web tự copy mã acc (VD <b>#GS1001</b>) và mở Discord của shop.</p></div>
-        <div class="it"><h3>Mở ticket, dán mã</h3><p>Tạo ticket trong Discord, dán mã acc, mình báo giá &amp; hướng dẫn thanh toán.</p></div>
-        <div class="it"><h3>Nhận acc &amp; đổi thông tin</h3><p>Nhận acc, đổi email &amp; mật khẩu ngay. Có bảo hành theo cam kết.</p></div>
-      </div>
-    </section>
+  <!-- ===== ACC ĐANG BÁN ===== -->
+  <section class="box" id="shop">
+    <div class="box-h">
+      <h2><span class="hi">🛒</span>Acc đang bán</h2>
+      <span class="sub" id="count">Đang tải…</span>
+    </div>
+    <div class="filters" id="filters">
+      <div class="frow" id="fGame" style="display:none"></div>
+      <div class="frow" id="fType"></div>
+      <span class="sep"></span>
+      <div class="frow" id="fServer"></div>
+      <select class="sel" id="sort" aria-label="Sắp xếp">
+        <option value="new">Mới nhất</option>
+        <option value="priceAsc">Giá thấp → cao</option>
+        <option value="priceDesc">Giá cao → thấp</option>
+        <option value="sale">Giảm nhiều nhất</option>
+        <option value="ar">AR cao nhất</option>
+        <option value="five">Nhiều 5★ nhất</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="onlyAvail"> Chỉ acc còn hàng</label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
 
-    <!-- ===== FEEDBACK ===== -->
-    <section id="feedback">
-      <div class="sec-h"><div><small>Uy tín</small><h2>Feedback &amp; acc đã giao</h2></div><span class="count">Bấm ảnh để xem lớn</span></div>
-      <div class="gal" id="gal"><div class="gal-msg">Đang tải…</div></div>
-    </section>
+  <!-- ===== NẠP GAME SẮP MỞ ===== -->
+  <section class="box" id="nap-game">
+    <div class="box-h">
+      <h2><span class="hi">💎</span>Nạp game</h2>
+      <span class="sub">Sắp mở — vào Discord để được báo đầu tiên khi mở bán</span>
+    </div>
+    <div class="games">
+      <div class="game"><div class="gv g1"><span class="bd">SẮP MỞ</span><span class="lt">GI</span><b>Genshin Impact</b><small>Nguyên thạch · Thẻ tháng</small></div><div class="gb"><span>Đang chuẩn bị</span><a class="notify dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">🔔 Nhận tin khi mở</a></div></div>
+      <div class="game"><div class="gv g2"><span class="bd">SẮP MỞ</span><span class="lt">HSR</span><b>Honkai: Star Rail</b><small>Mộng Ước Ngân Hà</small></div><div class="gb"><span>Đang chuẩn bị</span><a class="notify dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">🔔 Nhận tin khi mở</a></div></div>
+      <div class="game"><div class="gv g3"><span class="bd">SẮP MỞ</span><span class="lt">ZZZ</span><b>Zenless Zone Zero</b><small>Monochrome</small></div><div class="gb"><span>Đang chuẩn bị</span><a class="notify dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">🔔 Nhận tin khi mở</a></div></div>
+      <div class="game"><div class="gv g4"><span class="bd">SẮP MỞ</span><span class="lt">WW</span><b>Wuthering Waves</b><small>Lunite</small></div><div class="gb"><span>Đang chuẩn bị</span><a class="notify dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">🔔 Nhận tin khi mở</a></div></div>
+      <div class="game"><div class="gv g5"><span class="bd">SẮP MỞ</span><span class="lt">+</span><b>Game khác</b><small>Cần nạp game nào? Nhắn shop</small></div><div class="gb"><span>Theo yêu cầu</span><a class="notify dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">💬 Hỏi shop</a></div></div>
+    </div>
+  </section>
 
-    <!-- ===== CÀY ACC ===== -->
-    <section id="cay-acc">
-      <div class="sec-h"><div><small>Dịch vụ</small><h2>Nhận cày acc Genshin</h2></div><span class="count">Báo giá trước · bàn giao đúng hẹn</span></div>
-      <div class="svc">
-        <div class="it"><div class="k">RR</div><h3>Reroll acc</h3><p>Roll tới khi ra nhân vật / vũ khí 5★ theo yêu cầu, giao acc trắng thông tin.</p></div>
-        <div class="it"><div class="k">AR</div><h3>Cày AR / level</h3><p>Lên Phiêu Lưu Cấp, level nhân vật, mở bản đồ &amp; điểm dịch chuyển.</p></div>
-        <div class="it"><div class="k">NT</div><h3>Nguyên thạch &amp; nhiệm vụ</h3><p>Rương, thành tựu, nhiệm vụ thế giới / truyện — gom tài nguyên để roll.</p></div>
-        <div class="it"><div class="k">EV</div><h3>Chạy event</h3><p>Cày điểm &amp; phần thưởng sự kiện đúng hạn, không lỡ quà limited.</p></div>
-        <div class="it"><div class="k">VS</div><h3>Vực Sâu &amp; Ảo Cảnh</h3><p>Clear Vực Sâu 36★ &amp; Ảo Cảnh Di Họa nhận trọn nguyên thạch.</p></div>
-        <div class="it"><div class="k">TN</div><h3>Cày tài nguyên</h3><p>Nguyên liệu nâng nhân vật / vũ khí, mora, sách đột phá.</p></div>
-        <div class="it"><div class="k">DL</div><h3>Daily mỗi ngày</h3><p>Nhiệm vụ ngày/tuần, điểm danh HoYoLAB đều đặn.</p></div>
-        <div class="it more"><h3>+ Yêu cầu khác</h3><p>Cần cày gì khác? Cứ nhắn, mình báo giá.</p></div>
-      </div>
-      <div class="cta-line"><a class="btn ghost dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Xem bảng giá cày acc trong Discord →</a></div>
-    </section>
+  <!-- ===== CÁCH MUA ===== -->
+  <section class="box" id="cach-mua">
+    <div class="box-h"><h2><span class="hi">✓</span>Cách mua acc</h2><span class="sub">4 bước, không cần đăng nhập web</span></div>
+    <div class="steps">
+      <div class="it"><h3>Chọn acc</h3><p>Lọc theo loại, server hoặc gõ tên nhân vật. Bấm vào acc để xem chi tiết.</p></div>
+      <div class="it"><h3>Bấm "Mua qua Discord"</h3><p>Web tự copy mã acc (VD <b>#GS1001</b>) và mở Discord của shop.</p></div>
+      <div class="it"><h3>Mở ticket, dán mã</h3><p>Tạo ticket trong Discord, dán mã acc, shop báo giá &amp; hướng dẫn thanh toán.</p></div>
+      <div class="it"><h3>Nhận acc &amp; đổi thông tin</h3><p>Nhận acc, đổi email &amp; mật khẩu ngay. Có bảo hành theo cam kết.</p></div>
+    </div>
+  </section>
 
-    <!-- ===== DỊCH VỤ KHÁC ===== -->
-    <section id="khac">
-      <div class="sec-h"><div><small>Ngoài Genshin</small><h2>Dịch vụ khác</h2></div></div>
-      <div class="svc">
-        <div class="it"><div class="k">HSR</div><h3>Cày thuê HSR &amp; game HoYo</h3><p>Điểm danh, nhiệm vụ ngày/tuần, tài nguyên, event, Hồi Ức Hỗn Độn.</p></div>
-        <div class="it"><div class="k">BOT</div><h3>Nhận làm bot Discord</h3><p>Quản lý, bảo mật, shop, tiện ích game — tự host, tiếng Việt.</p></div>
-        <div class="it"><div class="k">MC</div><h3>Pack Minecraft</h3><p>Resource / texture pack, add-on thiết kế riêng. Báo giá trước.</p></div>
-      </div>
-    </section>
+  <!-- ===== KHÁCH HÀNG NÓI GÌ ===== -->
+  <section class="box" id="feedback">
+    <div class="box-h"><h2><span class="hi">★</span>Khách hàng nói gì</h2><span class="sub">Ảnh feedback &amp; acc đã giao thật — bấm ảnh để xem lớn</span></div>
+    <div class="gal" id="gal"><div class="gal-msg">Đang tải…</div></div>
+  </section>
 
-    <!-- ===== LIÊN HỆ ===== -->
-    <section id="lien-he">
-      <div class="contact">
-        <div>
-          <h2>Vào Discord xem acc &amp; chốt đơn 🎮</h2>
-          <p>Bảng giá acc, bảng giá cày acc và acc mới nhất đều có trong Discord. Nhắn <b>DEV_Trisr</b> hoặc mở ticket nhé!</p>
-        </div>
-        <div class="acts">
-          <a class="btn dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Vào Discord →</a>
-          <button class="btn ghost" id="copyDc">Copy link Discord</button>
-        </div>
-      </div>
-    </section>
-  </main>
+  <!-- ===== CÀY ACC ===== -->
+  <section class="box" id="cay-acc">
+    <div class="box-h"><h2><span class="hi">⚔</span>Nhận cày acc Genshin</h2><span class="sub">Báo giá trước · bàn giao đúng hẹn</span></div>
+    <div class="svc">
+      <div class="it"><div class="k">RR</div><h3>Reroll acc</h3><p>Roll tới khi ra nhân vật / vũ khí 5★ theo yêu cầu, giao acc trắng thông tin.</p></div>
+      <div class="it"><div class="k">AR</div><h3>Cày AR / level</h3><p>Lên Phiêu Lưu Cấp, level nhân vật, mở bản đồ &amp; điểm dịch chuyển.</p></div>
+      <div class="it"><div class="k">NT</div><h3>Nguyên thạch &amp; nhiệm vụ</h3><p>Rương, thành tựu, nhiệm vụ thế giới / truyện — gom tài nguyên để roll.</p></div>
+      <div class="it"><div class="k">EV</div><h3>Chạy event</h3><p>Cày điểm &amp; phần thưởng sự kiện đúng hạn, không lỡ quà limited.</p></div>
+      <div class="it"><div class="k">VS</div><h3>Vực Sâu &amp; Ảo Cảnh</h3><p>Clear Vực Sâu 36★ &amp; Ảo Cảnh Di Họa nhận trọn nguyên thạch.</p></div>
+      <div class="it"><div class="k">TN</div><h3>Cày tài nguyên</h3><p>Nguyên liệu nâng nhân vật / vũ khí, mora, sách đột phá.</p></div>
+      <div class="it"><div class="k">DL</div><h3>Daily mỗi ngày</h3><p>Nhiệm vụ ngày/tuần, điểm danh HoYoLAB đều đặn.</p></div>
+      <div class="it more"><h3>+ Yêu cầu khác</h3><p>Cần cày gì khác? Cứ nhắn, mình báo giá.</p></div>
+    </div>
+    <div class="cta-line"><a class="btn dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Xem bảng giá cày acc trong Discord →</a></div>
+  </section>
 
-  <footer>© 2026 Trisr Genshin Store · Genshin Impact là thương hiệu của HoYoverse, shop không liên kết chính thức.</footer>
-</div>
+  <!-- ===== DỊCH VỤ KHÁC ===== -->
+  <section class="box" id="khac">
+    <div class="box-h"><h2><span class="hi">＋</span>Dịch vụ khác</h2><span class="sub">Ngoài Genshin</span></div>
+    <div class="svc">
+      <div class="it"><div class="k">HSR</div><h3>Cày thuê HSR &amp; game HoYo</h3><p>Điểm danh, nhiệm vụ ngày/tuần, tài nguyên, event, Hồi Ức Hỗn Độn.</p></div>
+      <div class="it"><div class="k">BOT</div><h3>Nhận làm bot Discord</h3><p>Quản lý, bảo mật, shop, tiện ích game — tự host, tiếng Việt.</p></div>
+      <div class="it"><div class="k">MC</div><h3>Pack Minecraft</h3><p>Resource / texture pack, add-on thiết kế riêng. Báo giá trước.</p></div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== CHÂN TRANG ===== -->
+<footer id="lien-he">
+  <div class="wrap fgrid">
+    <div>
+      <div class="brand"><div class="logo">TS</div><div><b>Trisr Genshin Store</b></div></div>
+      <p class="about">Shop acc Genshin, acc Steam &amp; bản Việt hóa. Chốt đơn và bàn giao an toàn qua ticket Discord.</p>
+      <div class="pills"><span class="pill a">Giao qua Discord</span><span class="pill b">Có bảo hành</span><span class="pill c">Hỗ trợ tiếng Việt</span></div>
+    </div>
+    <div>
+      <h4>Cửa hàng</h4>
+      <a href="#shop">Acc đang bán</a>
+      <a href="#sale" id="fSale">Đang giảm giá</a>
+      <a href="#nap-game">Nạp game (sắp mở)</a>
+    </div>
+    <div>
+      <h4>Dịch vụ</h4>
+      <a href="#cay-acc">Nhận cày acc</a>
+      <a href="#khac">Dịch vụ khác</a>
+      <a href="#cach-mua">Cách mua acc</a>
+    </div>
+    <div>
+      <h4>Liên hệ</h4>
+      <a class="dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener">Discord: discord.gg/JUeDUaZTF</a>
+      <p>Nhắn: <b>DEV_Trisr</b> hoặc mở ticket</p>
+      <button class="linkbtn" id="copyDc">📋 Copy link Discord</button>
+    </div>
+  </div>
+  <div class="fbot">© 2026 Trisr Genshin Store · Genshin Impact là thương hiệu của HoYoverse, shop không liên kết chính thức.</div>
+</footer>
 
 <a class="fab dc-link" href="https://discord.gg/JUeDUaZTF" target="_blank" rel="noopener" aria-label="Mở Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0015.4 3l-.6 1.3a18.4 18.4 0 00-5.6 0L8.6 3a19.7 19.7 0 00-4.9 1.4C.6 9 -.3 13.6.1 18.1a19.9 19.9 0 006 3l1.3-2.1a13 13 0 01-2-1l.5-.4a14.2 14.2 0 0012.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 006-3c.5-5.2-.9-9.7-3.6-13.7zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></a>
 
-<!-- bảng chi tiết acc -->
+<!-- trang chi tiết acc -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="mbox" id="mbox"></div>
 </div>
@@ -407,8 +549,7 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
   function money(n){return Number(n).toLocaleString("vi-VN")+"đ";}
   function priceHtml(a){
     if(a.gia==null||a.gia==="") return '<b class="lh">Liên hệ</b>';
-    var o=off(a);
-    return (o?'<s>'+esc(money(a.giaGoc))+'</s>':'')+'<b>'+esc(money(a.gia))+'</b>'+(o?'<span class="off">-'+o+'%</span>':'');
+    return '<b>'+esc(money(a.gia))+'</b>'+(off(a)?'<s>'+esc(money(a.giaGoc))+'</s>':'');
   }
 
   /* ---- thông báo nhỏ ---- */
@@ -427,20 +568,13 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
   paintTheme();
 
   /* ---- menu điện thoại ---- */
-  function closeNav(){document.body.classList.remove("nav-open");}
-  $("burger").addEventListener("click",function(){document.body.classList.toggle("nav-open");});
-  $("veil").addEventListener("click",closeNav);
-  var links=[].slice.call(document.querySelectorAll("#nav a"));
-  links.forEach(function(a){a.addEventListener("click",closeNav);});
-  if("IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id);});}});},{rootMargin:"-40% 0px -55% 0px"});
-    links.forEach(function(a){var s=document.querySelector(a.getAttribute("href"));if(s)io.observe(s);});
-  }
+  $("burger").addEventListener("click",function(){var o=$("mnav").classList.toggle("open");this.setAttribute("aria-expanded",o);});
+  [].slice.call(document.querySelectorAll("#mnav a")).forEach(function(a){a.addEventListener("click",function(){$("mnav").classList.remove("open");});});
 
   /* ---- copy link Discord ---- */
   $("copyDc").addEventListener("click",function(){copy(DISCORD).then(function(){toast("Đã copy link Discord ✓");});});
 
-  /* ---- ô giữ chỗ khi acc chưa có ảnh ---- */
+  /* ---- ảnh acc (nền mờ + ảnh đầy đủ, không bị cắt) / ô giữ chỗ khi chưa có ảnh ---- */
   function placeholder(a){
     var five=(a.nhanVat5||[]), big, sm;
     if(isG(a)){
@@ -449,10 +583,10 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
     }else{big=gName(a);sm=a.nenTang||LOAI[a.loai]||"";}
     return '<div class="ph '+esc(a.loai||"reroll")+'"><div class="big">'+esc(big)+'</div><div class="sm">'+esc(sm)+'</div></div>';
   }
-  /* ảnh bìa: nếu ảnh lỗi/thiếu thì tự hiện ô giữ chỗ nằm bên dưới */
-  function cover(a,id){
+  function pic(a,id){
     var u=(a.anh&&a.anh.length)?a.anh[0]:"";
-    return placeholder(a)+(u?'<img '+(id?'id="'+id+'" ':'loading="lazy" ')+'src="'+esc(u)+'" alt="Ảnh acc '+esc(a.ma)+'" onerror="this.remove()">':'');
+    if(!u) return placeholder(a);
+    return placeholder(a)+'<div class="blur" style="background-image:url(\''+esc(String(u).replace(/'/g,"%27"))+'\')"></div><img class="im" '+(id?'id="'+id+'" ':'loading="lazy" ')+'src="'+esc(u)+'" alt="Ảnh acc '+esc(a.ma)+'" onerror="this.previousSibling.remove();this.remove()">';
   }
   function chipList(a,max){
     if(!isG(a)){var h=a.noiBat||[];return h.length?h.map(function(c){return '<span class="ch g">'+esc(c)+'</span>';}).join(""):'';}
@@ -465,21 +599,19 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
     return [["AR",a.ar!=null?a.ar:"?"],["Nhân vật 5★",(a.nhanVat5||[]).length],["Nguyên thạch",a.nguyenThach!=null?Number(a.nguyenThach).toLocaleString("vi-VN"):"?"]];
   }
 
-  /* ---- vẽ 1 ô acc ---- */
+  /* ---- 1 thẻ acc dọc ---- */
   function card(a){
     var st=TT[a.trangThai]||TT.con, sold=a.trangThai==="da-ban", o=off(a);
-    var stats=statList(a).map(function(s){return '<div>'+esc(s[0])+'<b>'+esc(s[1])+'</b></div>';}).join("");
-    var sub=isG(a)?(a.server||"?"):gName(a);
-    return '<article class="card" tabindex="0" data-ma="'+esc(a.ma)+'">'+
-      '<div class="cover">'+cover(a)+'<span class="tag">'+esc(LOAI[a.loai]||a.loai)+'</span>'+(a.mau?'<span class="mau">MẪU</span>':(o&&!sold?'<span class="mau sale">SALE -'+o+'%</span>':''))+'</div>'+
-      '<div class="cbody">'+
-        '<div class="chead"><div><div class="code">#'+esc(a.ma)+' · '+esc(sub)+'</div><h3 class="ctitle">'+esc(a.tieuDe||("Acc "+a.ma))+'</h3></div>'+
-        '<span class="status '+st[1]+'"><i class="dot '+(sold?"d-ban":a.trangThai==="giu-cho"?"d-giu":"d-con")+'"></i>'+st[0]+'</span></div>'+
-        '<div class="chars">'+chipList(a,4)+'</div>'+
-        (stats?'<div class="stats">'+stats+'</div>':'')+
-      '</div>'+
-      '<div class="cfoot"><div class="price"><small>Giá</small>'+priceHtml(a)+'</div>'+
-      (sold?'<button class="buy" disabled>Đã bán</button>':'<button class="buy" data-buy="'+esc(a.ma)+'"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>Mua qua Discord</button>')+
+    var left=a.mau?'<span class="bd mau">MẪU</span>':(o&&!sold?'<span class="bd hot">HOT</span>':'<span class="bd">'+esc(LOAI[a.loai]||a.loai)+'</span>');
+    var right=(o&&!sold)?'<span class="bd off">-'+o+'%</span>':'';
+    var sub=isG(a)?("Server "+(a.server||"?")):gName(a);
+    return '<article class="card'+(sold?' sold':'')+'" tabindex="0" data-ma="'+esc(a.ma)+'">'+
+      '<div class="cv">'+pic(a)+'<div class="badges">'+left+right+'</div></div>'+
+      '<div class="cb">'+
+        '<div class="ct">'+esc(a.tieuDe||("Acc "+a.ma))+'</div>'+
+        '<div class="meta"><span>#'+esc(a.ma)+'</span>·<span>'+esc(sub)+'</span></div>'+
+        '<div class="meta"><span class="st '+st[1]+'">'+st[0]+'</span></div>'+
+        '<div class="price">'+priceHtml(a)+'</div>'+
       '</div></article>';
   }
 
@@ -496,6 +628,7 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
     });
     var P=function(a){return a.gia==null||a.gia===""?null:Number(a.gia);};
     if(state.sort==="priceAsc"||state.sort==="priceDesc"){var s=state.sort==="priceAsc"?1:-1;r.sort(function(a,b){var x=P(a),y=P(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*s;});}
+    else if(state.sort==="sale") r.sort(function(a,b){return off(b)-off(a);});
     else if(state.sort==="ar") r.sort(function(a,b){return (b.ar||0)-(a.ar||0);});
     else if(state.sort==="five") r.sort(function(a,b){return (b.nhanVat5||[]).length-(a.nhanVat5||[]).length;});
     else r=r.slice().reverse(); /* acc thêm sau cùng trong file = mới nhất */
@@ -506,12 +639,18 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
     var r=list(), g=$("grid");
     var avail=all.filter(function(a){return a.trangThai==="con";}).length;
     $("count").textContent=r.length+" acc · "+avail+" còn hàng";
-    if(!all.length){g.innerHTML='<div class="empty"><b>Sắp có hàng ✦</b>Acc mới nhất đang được cập nhật trong Discord.<br><br><a class="btn dc-link" href="'+DISCORD+'" target="_blank" rel="noopener">Xem acc trong Discord →</a></div>';return;}
-    if(!r.length){g.innerHTML='<div class="empty"><b>Không có acc nào khớp</b>Thử bỏ bớt bộ lọc, hoặc nhắn shop để đặt acc theo yêu cầu.<br><br><button class="btn ghost" id="reset">Bỏ hết bộ lọc</button></div>';$("reset").onclick=resetFilters;return;}
+    if(!all.length){g.innerHTML='<div class="empty"><b>Sắp có hàng ✦</b>Acc mới nhất đang được cập nhật trong Discord.<br><br><a class="btn-red dc-link" href="'+DISCORD+'" target="_blank" rel="noopener">Xem acc trong Discord →</a></div>';return;}
+    if(!r.length){g.innerHTML='<div class="empty"><b>Không có acc nào khớp</b>Thử bỏ bớt bộ lọc, hoặc nhắn shop để đặt acc theo yêu cầu.<br><br><button class="btn" id="reset">Bỏ hết bộ lọc</button></div>';$("reset").onclick=resetFilters;return;}
     g.innerHTML=r.map(card).join("");
   }
+  function saleList(){return all.filter(function(a){return off(a)&&a.trangThai!=="da-ban";}).sort(function(a,b){return off(b)-off(a);});}
+  function renderSale(){
+    var s=saleList();
+    $("sale").hidden=!s.length;
+    $("saleRow").innerHTML=s.map(card).join("");
+  }
   function chips(boxId,key,items){
-    var box=$(boxId);[].slice.call(box.querySelectorAll(".chip")).forEach(function(c){c.remove();});
+    var box=$(boxId);box.innerHTML="";
     items.forEach(function(it){
       var b=document.createElement("button");b.className="chip"+(state[key]===it.v?" on":"");b.type="button";
       b.innerHTML=esc(it.t)+' <span class="n">'+it.n+'</span>';
@@ -532,11 +671,60 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
     ["Asia","America","Europe","TW/HK/MO"].forEach(function(s){var n=cnt(function(a){return a.server===s;});if(n)servers.push({v:s,t:s,n:n});});
     chips("fServer","server",servers);
     $("fServer").style.display=servers.length>1?"":"none";
+    document.querySelector("#filters .sep").style.display=servers.length>1?"":"none";
+    paintCats();
   }
   function resetFilters(){state={game:"all",type:"all",server:"all",q:"",sort:"new",only:false};$("q").value="";$("sort").value="new";$("onlyAvail").checked=false;buildFilters();render();}
-  var qt;$("q").addEventListener("input",function(e){clearTimeout(qt);qt=setTimeout(function(){state.q=e.target.value;render();if(state.q)document.getElementById("shop").scrollIntoView({block:"start"});},150);});
+  var qt;$("q").addEventListener("input",function(e){clearTimeout(qt);qt=setTimeout(function(){state.q=e.target.value;render();if(state.q)$("shop").scrollIntoView({block:"start"});},150);});
   $("sort").addEventListener("change",function(e){state.sort=e.target.value;render();});
   $("onlyAvail").addEventListener("change",function(e){state.only=e.target.checked;render();});
+
+  /* ---- nút danh mục dưới banner ---- */
+  function paintCats(){
+    [].slice.call(document.querySelectorAll(".cat")).forEach(function(b){
+      var c=b.dataset.cat;
+      b.classList.toggle("on",(c==="genshin"&&state.game==="genshin"&&state.type==="all")||(c===state.type));
+    });
+  }
+  [].slice.call(document.querySelectorAll(".cat")).forEach(function(b){
+    b.addEventListener("click",function(){
+      var c=b.dataset.cat;
+      if(c==="nap"){$("nap-game").scrollIntoView({block:"start"});return;}
+      var was=b.classList.contains("on");
+      state.game="all";state.type="all";
+      if(!was){if(c==="genshin")state.game="genshin";else state.type=c;}
+      buildFilters();render();$("shop").scrollIntoView({block:"start"});
+    });
+  });
+  $("saleAll").addEventListener("click",function(){resetFilters();state.sort="sale";$("sort").value="sale";render();$("shop").scrollIntoView({block:"start"});});
+
+  /* ---- banner tự chuyển ---- */
+  var cur=0, timer=null;
+  function slides(){return [].slice.call(document.querySelectorAll("#slider .slide"));}
+  function go(i){
+    var s=slides();cur=(i+s.length)%s.length;
+    s.forEach(function(el,k){el.classList.toggle("on",k===cur);});
+    [].slice.call($("dots").children).forEach(function(d,k){d.classList.toggle("on",k===cur);});
+  }
+  function dots(){
+    var s=slides();$("dots").innerHTML="";
+    s.forEach(function(_,k){var d=document.createElement("button");d.setAttribute("aria-label","Banner "+(k+1));d.onclick=function(){go(k);restart();};$("dots").appendChild(d);});
+    go(cur);
+  }
+  function restart(){clearInterval(timer);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(function(){go(cur+1);},5500);}
+  $("prev").onclick=function(){go(cur-1);restart();};
+  $("next").onclick=function(){go(cur+1);restart();};
+  /* thêm 1 banner cho acc đang giảm nhiều nhất (lấy từ dữ liệu thật) */
+  function saleSlide(){
+    var a=saleList()[0]; if(!a) return;
+    var u=(a.anh&&a.anh[0])||"";
+    var el=document.createElement("div");el.className="slide s-sale";
+    el.innerHTML='<div class="tx"><span class="kick">Giảm '+off(a)+'%</span><h2>'+esc(a.tieuDe||("Acc "+a.ma))+'</h2>'+
+      '<div class="pr">'+esc(money(a.gia))+'<s>'+esc(money(a.giaGoc))+'</s></div>'+
+      '<a class="btn-red" href="#acc-'+encodeURIComponent(a.ma)+'">Xem acc #'+esc(a.ma)+' →</a></div>'+
+      (u?'<div class="pic"><img src="'+esc(u)+'" alt="Ảnh acc '+esc(a.ma)+'"></div>':'');
+    $("slider").insertBefore(el,slides()[1]||$("prev"));
+  }
 
   /* ---- mua ---- */
   function buy(ma){
@@ -544,39 +732,44 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
     window.open(DISCORD,"_blank","noopener");
   }
 
-  /* ---- bảng chi tiết ---- */
+  /* ---- trang chi tiết acc ---- */
   var lastFocus=null;
   function find(ma){for(var i=0;i<all.length;i++)if(String(all[i].ma).toLowerCase()===String(ma).toLowerCase())return all[i];return null;}
   function openDetail(ma,push){
     var a=find(ma); if(!a) return;
     lastFocus=document.activeElement;
-    var st=TT[a.trangThai]||TT.con, sold=a.trangThai==="da-ban", imgs=a.anh||[];
-    var main=cover(a,"mMain");
+    var st=TT[a.trangThai]||TT.con, sold=a.trangThai==="da-ban", imgs=a.anh||[], o=off(a), hasP=!(a.gia==null||a.gia==="");
     var th=imgs.length>1?'<div class="thumbs">'+imgs.map(function(u,i){return '<img src="'+esc(u)+'" data-i="'+i+'" class="'+(i?"":"on")+'" alt="Ảnh '+(i+1)+'">';}).join("")+'</div>':"";
     var five=(a.nhanVat5||[]).map(function(c){return '<span class="ch">'+esc(c)+'</span>';}).join("")||'<span class="ch w">Không có</span>';
     var w=(a.vuKhi5||[]).map(function(c){return '<span class="ch w">'+esc(c)+'</span>';}).join("")||'<span class="ch w">Không có</span>';
-    var notes=(a.ghiChu||[]).length?'<div><h4>Ghi chú</h4><ul>'+a.ghiChu.map(function(n){return '<li>'+esc(n)+'</li>';}).join("")+'</ul></div>':"";
+    var notes=(a.ghiChu||[]).length?'<div class="mcard"><h4>Ghi chú</h4><ul>'+a.ghiChu.map(function(n){return '<li>'+esc(n)+'</li>';}).join("")+'</ul></div>':"";
+    var extra=isG(a)?'<div class="mcard"><h4>Nhân vật 5★ ('+(a.nhanVat5||[]).length+')</h4><div class="chars">'+five+'</div><h4 style="margin-top:14px">Vũ khí 5★</h4><div class="chars">'+w+'</div></div>'
+      :((a.noiBat||[]).length?'<div class="mcard"><h4>Điểm nổi bật</h4><div class="chars">'+chipList(a)+'</div></div>':'');
+    var links=(a.lienKet||[]).filter(function(l){return l&&/^https:\/\//.test(l[1]);}).map(function(l){return '<a class="btn" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';}).join("");
     $("mbox").innerHTML='<button class="mx" id="mx" aria-label="Đóng">×</button>'+
-      '<div class="mimg"><div class="main-img">'+main+'</div>'+th+'</div>'+
-      '<div class="minfo">'+
-        (a.mau?'<div class="note-mau">Đây là acc <b>MẪU</b> để xem thử giao diện, chưa phải acc thật.</div>':'')+
-        '<div><div class="code">#'+esc(a.ma)+'</div><h3 id="mTitle">'+esc(a.tieuDe||("Acc "+a.ma))+'</h3></div>'+
-        '<dl class="kv"><dt>Trạng thái</dt><dd><span class="status '+st[1]+'">'+st[0]+'</span></dd>'+
-        '<dt>Trò chơi</dt><dd>'+esc(gName(a))+'</dd><dt>Loại acc</dt><dd>'+esc(LOAI[a.loai]||a.loai)+'</dd>'+
-        (isG(a)?'<dt>Server</dt><dd>'+esc(a.server||"?")+'</dd>':'')+
-        statList(a).map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>';}).join("")+
-        '<dt>Giá</dt><dd class="price">'+priceHtml(a)+'</dd></dl>'+
-        (isG(a)?'<div><h4>Nhân vật 5★ ('+(a.nhanVat5||[]).length+')</h4><div class="chars">'+five+'</div></div>'+
-        '<div><h4>Vũ khí 5★</h4><div class="chars">'+w+'</div></div>'
-        :((a.noiBat||[]).length?'<div><h4>Điểm nổi bật</h4><div class="chars">'+chipList(a)+'</div></div>':''))+notes+
-        '<div class="mact">'+(sold?'<button class="buy" disabled>Acc đã bán</button>':'<button class="buy" data-buy="'+esc(a.ma)+'">Mua qua Discord</button>')+
-        '<button class="btn ghost" id="mCopy">Copy mã #'+esc(a.ma)+'</button>'+
-        (a.lienKet||[]).filter(function(l){return l&&/^https:\/\//.test(l[1]);}).map(function(l){return '<a class="btn ghost" href="'+esc(l[1])+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';}).join("")+'</div>'+
-      '</div>';
+      '<div class="mleft">'+
+        '<div class="mcard"><div class="mimg">'+pic(a,"mMain")+'</div>'+th+'</div>'+
+        '<div class="mcard">'+(a.mau?'<div class="note-mau">Đây là acc <b>MẪU</b> để xem thử giao diện, chưa phải acc thật.</div>':'')+
+          '<div class="code">#'+esc(a.ma)+' · '+esc(gName(a))+'</div><h3 id="mTitle">'+esc(a.tieuDe||("Acc "+a.ma))+'</h3>'+
+          '<dl class="kv"><dt>Trạng thái</dt><dd><span class="st '+st[1]+'">'+st[0]+'</span></dd>'+
+          '<dt>Loại</dt><dd>'+esc(LOAI[a.loai]||a.loai)+'</dd>'+
+          (isG(a)?'<dt>Server</dt><dd>'+esc(a.server||"?")+'</dd>':'')+
+          statList(a).map(function(s){return '<dt>'+esc(s[0])+'</dt><dd>'+esc(s[1])+'</dd>';}).join("")+'</dl></div>'+
+        extra+notes+
+      '</div>'+
+      '<aside class="order">'+
+        '<h4>Thông tin đơn</h4>'+
+        '<div class="ln"><span>Mã acc</span><b>#'+esc(a.ma)+'</b></div>'+
+        (o?'<div class="ln"><span>Giá gốc</span><b>'+esc(money(a.giaGoc))+'</b></div><div class="ln"><span>Giảm giá</span><b class="minus">-'+o+'%</b></div>':'')+
+        '<div class="tot"><span>Tổng cộng</span><b>'+(hasP?esc(money(a.gia)):'Liên hệ')+'</b></div>'+
+        (sold?'<button class="btn-red" disabled>Acc đã bán</button>':'<button class="btn-red" data-buy="'+esc(a.ma)+'">🛒 Mua qua Discord</button>')+
+        '<button class="btn" id="mCopy">Copy mã #'+esc(a.ma)+'</button>'+links+
+        '<div class="safe">🔒 Không cần nhập mật khẩu hay thanh toán trên web — chốt đơn &amp; bàn giao trong ticket Discord.</div>'+
+      '</aside>';
     $("modal").classList.add("open");document.body.style.overflow="hidden";
     $("mx").onclick=closeDetail;$("mx").focus();
     $("mCopy").onclick=function(){copy("#"+a.ma).then(function(){toast("Đã copy mã #"+a.ma+" ✓");});};
-    [].slice.call(document.querySelectorAll(".thumbs img")).forEach(function(t){t.onclick=function(){var m=$("mMain");if(m)m.src=imgs[+t.dataset.i];[].slice.call(document.querySelectorAll(".thumbs img")).forEach(function(x){x.classList.toggle("on",x===t);});};});
+    [].slice.call(document.querySelectorAll(".thumbs img")).forEach(function(t){t.onclick=function(){var m=$("mMain");if(m){m.src=imgs[+t.dataset.i];if(m.previousSibling&&m.previousSibling.classList)m.previousSibling.style.backgroundImage="url('"+imgs[+t.dataset.i]+"')";}[].slice.call(document.querySelectorAll(".thumbs img")).forEach(function(x){x.classList.toggle("on",x===t);});};});
     if(push!==false){try{history.replaceState(null,"","#acc-"+a.ma);}catch(e){}}
   }
   function closeDetail(){
@@ -589,19 +782,19 @@ footer{margin-top:auto;padding:18px 24px;color:var(--muted);font-size:13px;text-
   window.addEventListener("hashchange",function(){var m=location.hash.match(/^#acc-(.+)$/i);if(m)openDetail(decodeURIComponent(m[1]),false);});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDetail();closeLb();}});
 
-  /* bấm trong lưới: nút mua hoặc mở chi tiết */
+  /* bấm: nút mua hoặc mở chi tiết */
   document.addEventListener("click",function(e){
     var b=e.target.closest("[data-buy]");if(b){e.stopPropagation();buy(b.getAttribute("data-buy"));return;}
     var c=e.target.closest(".card");if(c)openDetail(c.getAttribute("data-ma"));
   });
-  $("grid").addEventListener("keydown",function(e){var c=e.target.closest(".card");if(c&&(e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();openDetail(c.getAttribute("data-ma"));}});
+  document.addEventListener("keydown",function(e){var c=e.target.closest&&e.target.closest(".card");if(c&&(e.key==="Enter"||e.key===" ")&&e.target===c){e.preventDefault();openDetail(c.getAttribute("data-ma"));}});
 
   /* ---- nạp danh sách acc từ acc.json ---- */
   fetch("acc.json?v="+Date.now(),{cache:"no-store"})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(d){all=Array.isArray(d)?d.filter(function(a){return a&&a.ma;}):[];})
     .catch(function(){all=[];})
-    .then(function(){buildFilters();render();var m=location.hash.match(/^#acc-(.+)$/i);if(m)openDetail(decodeURIComponent(m[1]),false);});
+    .then(function(){buildFilters();render();renderSale();saleSlide();dots();restart();var m=location.hash.match(/^#acc-(.+)$/i);if(m)openDetail(decodeURIComponent(m[1]),false);});
 
   /* ---- nhạc nền (tắt sẵn, bấm mới bật) ---- */
   var mb=$("music"),audio=null;
