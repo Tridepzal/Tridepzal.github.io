@@ -271,12 +271,14 @@ footer{background:var(--panel);border-top:1px solid var(--line);margin-top:30px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ---------- máy tính bảng & điện thoại ---------- */
-@media (max-width:1020px){
+@media (max-width:1200px){
   .menu{display:none}
   .burger{display:grid}
   .mnav.open{display:flex;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--line);padding:8px 20px 14px}
   .mnav a{padding:10px 4px;font-weight:600;border-bottom:1px solid var(--line)}
   .mnav a:last-child{border-bottom:0}
+}
+@media (max-width:1020px){
   .hero{grid-template-columns:1fr}
   .side-ban{min-height:150px}
   .steps{grid-template-columns:1fr 1fr}
