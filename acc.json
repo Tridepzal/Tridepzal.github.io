@@ -55,14 +55,14 @@
     "thongTin": [
       [
         "Việt hóa",
-        "20.000đ"
+        "10.000đ"
       ],
       [
         "Game Steam",
         "~50.000đ (mua riêng)"
       ]
     ],
-    "gia": 20000,
+    "gia": 10000,
     "lienKet": [
       [
         "Mua game gốc trên Steam",
@@ -76,6 +76,7 @@
     "trangThai": "con",
     "anh": [
       "images/acc/vh1001-pukey.webp"
-    ]
+    ],
+    "giaGoc": 50000
   }
 ]
