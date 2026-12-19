@@ -79,5 +79,27 @@
       "images/acc/vh1001-pukey.webp"
     ],
     "giaGoc": 50000
+  },
+  {
+    "ma": "GS1003",
+    "tieuDe": "Anastasya + Trấn sever asian",
+    "loai": "reroll",
+    "server": "Asia",
+    "ar": 25,
+    "nhanVat5": [
+      "Anastasya"
+    ],
+    "vuKhi5": [
+      "Trấn"
+    ],
+    "gia": 220000,
+    "trangThai": "con",
+    "anh": [
+      "images/acc/gs1003-1.webp",
+      "images/acc/gs1003-2.webp"
+    ],
+    "ghiChu": [
+      "Acc trắng thông tin, nhận acc xong tự đổi mail & mật khẩu."
+    ]
   }
 ]
